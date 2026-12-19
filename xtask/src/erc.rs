@@ -324,10 +324,9 @@ pub fn oracle(args: &[&str]) -> ExitCode {
 }
 
 struct Masks {
+    oracle_work: [String; 2],
     kelvin_work: Vec<String>,
 }
-
-const ORACLE_WORK: [&str; 2] = [r"D:\kelvin\oracle\work-erc-", "D:/kelvin/oracle/work-erc-"];
 
 impl Masks {
     fn new(oracle_root: &Path) -> Masks {
@@ -338,13 +337,14 @@ impl Masks {
                 [display.replace('/', "\\"), display.replace('\\', "/")]
             })
             .collect();
-        Masks { kelvin_work }
+        let oracle_work = oracle_root.join("work-erc-").display().to_string();
+        Masks { oracle_work: [oracle_work.replace('/', "\\"), oracle_work.replace('\\', "/")], kelvin_work }
     }
 
     fn apply(&self, text: &str) -> String {
         let mut text = text.to_string();
-        for prefix in ORACLE_WORK {
-            while let Some(start) = text.find(prefix) {
+        for prefix in &self.oracle_work {
+            while let Some(start) = text.find(prefix.as_str()) {
                 let digits = text[start + prefix.len()..].chars().take_while(char::is_ascii_digit).count();
                 text.replace_range(start..start + prefix.len() + digits, "<WORK>");
             }

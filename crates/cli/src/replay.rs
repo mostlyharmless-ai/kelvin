@@ -35,7 +35,7 @@ fn copy_tree(from: &Path, to: &Path) {
 
 impl Replay {
     fn on(project: &str, file: &str, test: &str) -> Replay {
-        let reference = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set (see .cargo/config.toml)")).join("kicad/demos").join(project);
+        let reference = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set (see .cargo/local.toml)")).join("kicad/demos").join(project);
         let dir = scratch(&format!("replay-{test}"));
         copy_tree(&reference, &dir);
         let mut replay = Replay { session: Session::new(None), tools: agent_tools(), rows: Vec::new(), opened: String::new(), dir: dir.clone() };

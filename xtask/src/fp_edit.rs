@@ -180,7 +180,7 @@ pub fn oracle(args: &[&str]) -> ExitCode {
     let numbers: Vec<u64> = args.iter().map(|arg| arg.parse().expect("seed and stride are numbers")).collect();
     let seed = numbers.first().copied().unwrap_or(1);
     let stride = numbers.get(1).map_or(10, |&stride| stride as usize);
-    let work = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/config.toml")).join("fp-edit");
+    let work = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/local.toml")).join("fp-edit");
     let mut tally = Tally::default();
     let started = Instant::now();
     for (index, source) in sample(stride).iter().enumerate() {

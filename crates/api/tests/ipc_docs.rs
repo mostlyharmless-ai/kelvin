@@ -14,7 +14,7 @@ use prost::Message;
 const BOARD: &str = "pic_programmer.kicad_pcb";
 
 fn open_copy(name: &str) -> (ApiServer, PathBuf) {
-    let source = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set (see .cargo/config.toml)")).join("kicad/demos/pic_programmer");
+    let source = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set (see .cargo/local.toml)")).join("kicad/demos/pic_programmer");
     let directory = std::env::temp_dir().join(format!("kelvin-ipc-docs-{name}-{}", std::process::id()));
     let _ = fs::remove_dir_all(&directory);
     fs::create_dir_all(&directory).expect("the scratch folder is created");

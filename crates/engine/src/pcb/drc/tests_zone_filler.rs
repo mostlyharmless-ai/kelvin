@@ -135,7 +135,7 @@ fn zone_fill_dependency_knockout_margin() {
         points.push((mm(1.0), top - mm(0.1)));
     }
     let zone_b = zone_text("NET_B", 1, &points);
-    let source = std::path::PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/qa/data/pcbnew/issue23790");
+    let source = std::path::PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/qa/data/pcbnew/issue23790");
     let mut project: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(source.join("touching_zones.kicad_pro")).expect("the project exists")).expect("the project parses");
     project["net_settings"]["classes"][0]["clearance"] = serde_json::json!(2.0);
     let dir = crate::test_ref::scratch("knockout-margin");

@@ -334,7 +334,7 @@ fn report(label: &str, subjects: &[Subject], failed: &mut bool) {
 }
 
 pub fn sweep_all() -> ExitCode {
-    let ref_root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad");
+    let ref_root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad");
     let mut failed = false;
     let kinds = env::var("KELVIN_SWEEP_KINDS").unwrap_or_else(|_| "pcb,sch,lib".to_string());
     let wanted = |kind: &str| kinds.split(',').any(|k| k == kind);

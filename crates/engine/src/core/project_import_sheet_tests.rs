@@ -7,7 +7,7 @@ use super::Engine;
 
 #[test]
 fn a_non_kicad_schematic_import_writes_no_drawing_sheet_before_a_save_and_the_save_writes_it() {
-    let source = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/qa/data/eeschema/plugins/altium/issue22943/1_cover.SchDoc");
+    let source = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/qa/data/eeschema/plugins/altium/issue22943/1_cover.SchDoc");
     let dir = crate::test_ref::scratch("import-sheet");
     let project = dir.join("p.kicad_pro");
     project_op("project.new", &json!({ "path": project, "create_folder": false })).expect("the project is made");

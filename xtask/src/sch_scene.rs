@@ -291,10 +291,10 @@ fn svg_size_mm(svg: &Path) -> Option<(f64, f64)> {
 }
 
 pub fn compare(filter: Option<&str>) -> ExitCode {
-    let reference = PathBuf::from("D:/kelvin/ref/kicad");
-    let root = PathBuf::from(env::var("SCH_SCENE_ORACLE").unwrap_or_else(|_| "D:/kelvin/oracle/sch-scene".to_string()));
+    let reference = crate::fs_util::kicad_ref();
+    let root = env::var_os("SCH_SCENE_ORACLE").map_or_else(|| crate::fs_util::oracle_dir("sch-scene"), PathBuf::from);
     let target = env::var("CARGO_TARGET_DIR").expect("CARGO_TARGET_DIR is set (docs/briefs/lanes.md, rule 6)");
-    let example = |profile: &str| Path::new(&target).join(profile).join("examples").join("sch_snap.exe");
+    let example = |profile: &str| Path::new(&target).join(profile).join("examples").join(format!("sch_snap{}", env::consts::EXE_SUFFIX));
     let snap = if example("release").is_file() { example("release") } else { example("debug") };
     if !snap.is_file() {
         eprintln!("{} is missing: build it with `cargo build --release -p kelvin-render --example sch_snap`", snap.display());

@@ -200,7 +200,7 @@ fn file_tunings(path: &Path, board: &Board) -> HashMap<Kiid, i64> {
 }
 
 pub fn compare(args: &[&str]) -> ExitCode {
-    let root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad");
+    let root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad");
     let mut found = Vec::new();
     boards(&root.join("demos"), &mut found);
     boards(&root.join("qa/data"), &mut found);
@@ -351,8 +351,8 @@ const GUI_ORACLE_NAMES: [(&str, &str); 12] = [
 ];
 
 pub fn gui_oracle(args: &[&str]) -> ExitCode {
-    let root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad");
-    let oracle = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/config.toml")).join("generators-gui");
+    let root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad");
+    let oracle = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/local.toml")).join("generators-gui");
     let (mut boards_equal, mut boards_different, mut boards_failed, mut generators, mut equal_patterns) = (0, 0, 0, 0, 0);
     let mut fields: BTreeMap<&'static str, usize> = BTreeMap::new();
     for (relative, name) in GUI_ORACLE_NAMES {
@@ -425,7 +425,7 @@ pub fn gui_oracle(args: &[&str]) -> ExitCode {
 const PCBNEW_LENGTHS: &str = include_str!("generators_pcbnew.py");
 
 fn kicad_python() -> PathBuf {
-    crate::kicad_cli::install().join("bin/python.exe")
+    crate::kicad_cli::python_program()
 }
 
 fn private_copy(source: &Path, dir: &Path) -> std::io::Result<PathBuf> {
@@ -499,7 +499,7 @@ fn measure_board(path: &Path, work: &Path, script: &Path, tolerance: i64) -> Res
 
 pub fn pcbnew_compare(args: &[&str]) -> ExitCode {
     const TOLERANCE: i64 = 10;
-    let root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad");
+    let root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad");
     let mut found = Vec::new();
     boards(&root.join("demos"), &mut found);
     boards(&root.join("qa/data"), &mut found);

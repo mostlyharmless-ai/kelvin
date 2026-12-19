@@ -487,7 +487,7 @@ fn generate(read: impl Fn(&str) -> String) -> (String, Vec<(&'static str, usize)
 }
 
 pub fn gen_actions() -> ExitCode {
-    let root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad");
+    let root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad");
     let (table, counts) = generate(|path| {
         fs::read_to_string(root.join(path)).unwrap_or_else(|e| panic!("{path}: {e}")).replace("\r\n", "\n")
     });

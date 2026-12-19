@@ -62,7 +62,7 @@ const QA_BOARDS: &[&str] = &[
 ];
 
 fn boards() -> Vec<Board> {
-    let root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad");
+    let root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad");
     let mut boards: Vec<Board> = super::corpus(&["kicad_pcb"])
         .into_iter()
         .filter(|path| path.to_string_lossy().replace('\\', "/").contains("/demos/"))

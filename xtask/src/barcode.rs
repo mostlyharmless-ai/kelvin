@@ -26,11 +26,11 @@ struct Shape {
 }
 
 fn root() -> PathBuf {
-    PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/config.toml")).join("barcode")
+    PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/local.toml")).join("barcode")
 }
 
 fn template_header() -> String {
-    let path = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml"))
+    let path = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml"))
         .join("kicad/qa/data/pcbnew/issue24525/issue24525.kicad_pcb");
     let text = fs::read_to_string(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
     let end = text.find("\t(gr_rect").expect("the template has a board outline after its setup");

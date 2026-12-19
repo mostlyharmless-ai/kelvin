@@ -14,7 +14,7 @@ use crate::import_eagle::{kicad_resave, safe_name};
 use crate::import_pads_sch::KICAD_REFUSES_ITS_OUTPUT;
 
 fn root(name: &str) -> PathBuf {
-    PathBuf::from(env::var(name).unwrap_or_else(|_| panic!("{name} is set in .cargo/config.toml")))
+    PathBuf::from(env::var(name).unwrap_or_else(|_| panic!("{name} is set in .cargo/local.toml")))
 }
 
 const KICAD_NORMALIZES_ON_LOAD: [&str; 2] = ["multislot_test.sch", "text_angle_test.sch"];

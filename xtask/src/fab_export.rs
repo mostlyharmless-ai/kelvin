@@ -141,7 +141,7 @@ pub(crate) struct Board {
 }
 
 fn boards() -> Vec<Board> {
-    let root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad");
+    let root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad");
     let mut boards: Vec<Board> = super::corpus(&["kicad_pcb"])
         .into_iter()
         .filter(|path| path.to_string_lossy().replace('\\', "/").contains("/demos/"))
@@ -155,7 +155,7 @@ fn boards() -> Vec<Board> {
 }
 
 pub(crate) fn oracle_root() -> PathBuf {
-    PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/config.toml"))
+    PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/local.toml"))
 }
 
 fn kelvin_root() -> PathBuf {

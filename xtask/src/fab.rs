@@ -88,7 +88,7 @@ fn parse(dirs: &[PathBuf]) -> ExitCode {
 const NON_COPPER_LAYERS: &str = "F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts,F.CrtYd,B.CrtYd,F.Fab,B.Fab,Dwgs.User,Cmts.User,Eco1.User,Eco2.User,Margin";
 
 fn oracle() -> ExitCode {
-    let out_root = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/config.toml")).join("fab");
+    let out_root = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/local.toml")).join("fab");
     let boards: Vec<PathBuf> = super::corpus(&["kicad_pcb"]).into_iter().filter(|path| path.to_string_lossy().replace(std::path::MAIN_SEPARATOR, "/").contains("/demos/")).collect();
     let pending = Mutex::new(boards);
     let failures = Mutex::new(Vec::new());

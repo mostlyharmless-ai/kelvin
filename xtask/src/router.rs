@@ -216,8 +216,8 @@ fn base(source: &Path, dir: &Path) -> Result<PathBuf, String> {
 pub fn route_oracle(args: &[&str]) -> ExitCode {
     let seed: u64 = args.first().and_then(|s| s.parse().ok()).unwrap_or(1);
     let count: usize = args.get(1).and_then(|s| s.parse().ok()).unwrap_or(1);
-    let demos = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/demos");
-    let root = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/config.toml")).join("router-board");
+    let demos = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/demos");
+    let root = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/local.toml")).join("router-board");
     let mut rng = Rng(seed.wrapping_mul(0x9e37_79b9_7f4a_7c15) | 1);
     let (mut attempted, mut completed, mut failed, mut broken, mut split_pours) = (0, 0, Vec::new(), Vec::new(), 0);
     let mut oracle_failed: Vec<String> = Vec::new();

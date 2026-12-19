@@ -169,7 +169,7 @@ fn task_by(number: &str) -> Result<Task, String> {
 }
 
 pub fn corpus() -> PathBuf {
-    PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set by lane-cargo or .cargo/config.toml")).join("kicad").join("demos")
+    PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set by lane-cargo or .cargo/local.toml")).join("kicad").join("demos")
 }
 
 pub fn prepare(task: &Task, arm: Arm, run_dir: &Path) -> Result<String, String> {

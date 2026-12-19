@@ -18,7 +18,7 @@ fn apply(engine: &mut Engine, command: &str, args: serde_json::Value) {
 }
 
 fn reference(path: &str) -> PathBuf {
-    PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad").join(path)
+    PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad").join(path)
 }
 
 #[test]

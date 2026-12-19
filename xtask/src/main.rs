@@ -179,7 +179,7 @@ fn main() -> ExitCode {
 }
 
 fn keep_kicad_cli_out_of_the_user_settings() {
-    let private = env::var("KELVIN_KICAD_CONFIG").expect("KELVIN_KICAD_CONFIG is set in .cargo/config.toml");
+    let private = env::var("KELVIN_KICAD_CONFIG").expect("KELVIN_KICAD_CONFIG is set in .cargo/local.toml");
     if env::var_os("KICAD_CACHE_HOME").is_none_or(|folder| folder.is_empty()) {
         unsafe { env::set_var("KICAD_CACHE_HOME", Path::new(&private).with_file_name("kicad-cache")) };
     }
@@ -353,7 +353,7 @@ fn run() -> ExitCode {
 }
 
 fn corpus(extensions: &[&str]) -> Vec<PathBuf> {
-    let root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad");
+    let root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad");
     let mut files = Vec::new();
     let mut pending = match env::var("KELVIN_CORPUS_ROOT") {
         Ok(roots) => roots.split(';').map(PathBuf::from).collect(),
@@ -449,7 +449,7 @@ fn roundtrip(filter: Option<&str>) -> ExitCode {
 }
 
 fn oracle(kind: &str) -> ExitCode {
-    let out_root = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/config.toml"));
+    let out_root = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/local.toml"));
     let ref_root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set")).join("kicad");
     let extension = if kind == "drc" { "kicad_pcb" } else { "kicad_sch" };
     let pending = Mutex::new(corpus(&[extension]));

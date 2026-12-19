@@ -198,7 +198,7 @@ mod tests {
     use super::*;
 
     fn corpus(name: &str) -> PathBuf {
-        let file = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set (see .cargo/config.toml)")).join("kicad/demos").join(name).join(format!("{name}.kicad_sch"));
+        let file = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set (see .cargo/local.toml)")).join("kicad/demos").join(name).join(format!("{name}.kicad_sch"));
         assert!(file.is_file(), "the {name} demo schematic is under KELVIN_REF at {file:?}");
         file
     }

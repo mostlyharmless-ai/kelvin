@@ -8,8 +8,6 @@ use serde_json::{Value, json};
 
 use crate::corpus;
 
-const DIR: &str = "D:/kelvin/footprint-assignment/gate";
-
 struct Outcome {
     components: usize,
     equivalences: usize,
@@ -41,7 +39,7 @@ fn run(pro: &Path, name: &str) -> Result<Option<Outcome>, String> {
     if by_value.len() < 3 {
         return Ok(None);
     }
-    let dir = Path::new(DIR).join(name);
+    let dir = crate::fs_util::data_dir("footprint-assignment/gate").join(name);
     fs::create_dir_all(&dir).map_err(|error| error.to_string())?;
     let equ: String = by_value.iter().map(|(value, footprints)| format!("'{value}'\t'{}'\n", footprints[0])).collect();
     let equ_file = dir.join("test.equ");

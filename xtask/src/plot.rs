@@ -4,11 +4,15 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-const ORACLE: &str = "D:/kelvin/oracle/plot";
-const ROOTS: &str = "D:/kelvin/oracle/plot_roots.txt";
-const SYM_LIBS: &str = "D:/kelvin/oracle/sym_libs.txt";
-const REF: &str = "D:/kelvin/ref/kicad";
-const OUT: &str = "D:/kelvin/plot-out";
+use crate::fs_util::{data_dir, kicad_ref, oracle_dir};
+
+fn plot_oracle() -> PathBuf {
+    oracle_dir("plot")
+}
+
+fn plot_out() -> PathBuf {
+    data_dir("plot-out")
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) enum Class {
@@ -350,7 +354,7 @@ pub fn compare(args: &[&str]) -> ExitCode {
     let format = args.first().copied().unwrap_or("svg");
     let variant = args.get(1).copied().unwrap_or("default");
     let filter = args.get(2).copied();
-    let roots = fs::read_to_string(ROOTS).unwrap_or_default();
+    let roots = fs::read_to_string(oracle_dir("plot_roots.txt")).unwrap_or_default();
     let mut tally: BTreeMap<Class, usize> = BTreeMap::new();
     let (mut kicad_failed, mut kelvin_failed, mut roots_run) = (0, 0, 0);
     let mut reports = Vec::new();
@@ -361,7 +365,7 @@ pub fn compare(args: &[&str]) -> ExitCode {
         let rel_path = Path::new(rel);
         let dir = rel_path.parent().unwrap_or(Path::new(""));
         let stem = rel_path.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
-        let oracle = Path::new(ORACLE).join(variant).join(format).join(dir).join(&stem);
+        let oracle = plot_oracle().join(variant).join(format).join(dir).join(&stem);
         if !oracle.join(".done").exists() {
             continue;
         }
@@ -372,14 +376,14 @@ pub fn compare(args: &[&str]) -> ExitCode {
             reports.push(format!("KICAD FAILED {rel}: exit {}", status.trim()));
             continue;
         }
-        let out: PathBuf = Path::new(OUT).join(variant).join(format).join(dir).join(&stem);
+        let out: PathBuf = plot_out().join(variant).join(format).join(dir).join(&stem);
         let _ = fs::remove_dir_all(&out);
         let _ = fs::create_dir_all(&out);
         let mut argv: Vec<String> = vec!["kelvin".into(), "sch".into(), "export".into(), format.into()];
         argv.extend(variant_args(variant));
         argv.push("-o".into());
         argv.push(if format == "pdf" { out.join(format!("{stem}.pdf")) } else { out.clone() }.to_string_lossy().into_owned());
-        argv.push(Path::new(REF).join(rel).to_string_lossy().into_owned());
+        argv.push(kicad_ref().join(rel).to_string_lossy().into_owned());
         let outcome = super::execute_in_reference(&argv).unwrap_or_else(|panic| std::panic::resume_unwind(panic));
         if outcome.code != 0 {
             kelvin_failed += 1;
@@ -435,7 +439,7 @@ fn sym_variant_args(variant: &str) -> Vec<String> {
 pub fn sym_compare(args: &[&str]) -> ExitCode {
     let variant = args.first().copied().unwrap_or("default");
     let filter = args.get(1).copied();
-    let libs = fs::read_to_string(SYM_LIBS).unwrap_or_default();
+    let libs = fs::read_to_string(oracle_dir("sym_libs.txt")).unwrap_or_default();
     let mut tally: BTreeMap<Class, usize> = BTreeMap::new();
     let (mut kicad_failed, mut kelvin_failed, mut runs) = (0, 0, 0);
     let mut reports = Vec::new();
@@ -444,7 +448,7 @@ pub fn sym_compare(args: &[&str]) -> ExitCode {
             continue;
         }
         let stem = Path::new(rel).with_extension("");
-        let oracle = Path::new(ORACLE).join(format!("sym-{variant}")).join(&stem);
+        let oracle = plot_oracle().join(format!("sym-{variant}")).join(&stem);
         if !oracle.join(".done").exists() {
             continue;
         }
@@ -455,14 +459,14 @@ pub fn sym_compare(args: &[&str]) -> ExitCode {
             reports.push(format!("KICAD FAILED {rel}: exit {}", status.trim()));
             continue;
         }
-        let out = Path::new(OUT).join(format!("sym-{variant}")).join(&stem);
+        let out = plot_out().join(format!("sym-{variant}")).join(&stem);
         let _ = fs::remove_dir_all(&out);
         let _ = fs::create_dir_all(&out);
         let mut argv: Vec<String> = vec!["kelvin".into(), "sym".into(), "export".into(), "svg".into()];
         argv.extend(sym_variant_args(variant));
         argv.push("-o".into());
         argv.push(out.to_string_lossy().into_owned());
-        argv.push(Path::new(REF).join(rel).to_string_lossy().into_owned());
+        argv.push(kicad_ref().join(rel).to_string_lossy().into_owned());
         let outcome = super::execute_in_reference(&argv).unwrap_or_else(|panic| std::panic::resume_unwind(panic));
         if outcome.code != 0 {
             kelvin_failed += 1;

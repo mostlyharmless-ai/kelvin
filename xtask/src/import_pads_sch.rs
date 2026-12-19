@@ -19,7 +19,7 @@ const LIBRARY_NAME: &str = "pads_import";
 pub const KICAD_REFUSES_ITS_OUTPUT: &[&str] = &["issue23420_codepage_schematic.txt"];
 
 fn corpus() -> Vec<PathBuf> {
-    let reference = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join(CORPUS_DIR);
+    let reference = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join(CORPUS_DIR);
     let fixtures = Path::new(env!("CARGO_MANIFEST_DIR")).join("fixtures/import/padslogic");
     let mut files: Vec<PathBuf> = [reference, fixtures]
         .iter()

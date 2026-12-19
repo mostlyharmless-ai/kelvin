@@ -274,8 +274,8 @@ pub fn proof(args: &[&str]) -> ExitCode {
         return ExitCode::FAILURE;
     };
     let runs: usize = args.get(1).and_then(|r| r.parse().ok()).unwrap_or(3);
-    let ref_root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad");
-    let oracle = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/config.toml"));
+    let ref_root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad");
+    let oracle = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/local.toml"));
     let Some(path) = super::corpus(&["kicad_pcb"]).into_iter().find(|b| b.to_string_lossy().replace('\\', "/").contains(filter)) else {
         eprintln!("no corpus board matches {filter}");
         return ExitCode::FAILURE;
@@ -310,8 +310,8 @@ pub fn proof(args: &[&str]) -> ExitCode {
 }
 
 pub fn compare(args: &[&str]) -> ExitCode {
-    let ref_root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad");
-    let oracle_root = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/config.toml")).join("drc");
+    let ref_root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad");
+    let oracle_root = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/local.toml")).join("drc");
     let listing_dir = super::tmp_root().join("drc-compare");
     let out_dir = super::tmp_root().join(super::run_name("drc-compare"));
     fs::create_dir_all(&listing_dir).expect("create the listing directory");

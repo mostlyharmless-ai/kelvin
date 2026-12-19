@@ -15,13 +15,17 @@ use kelvin_engine::specctra::model::{Point, ShapeDescriptor};
 use kelvin_engine::specctra::tokens::T;
 use kelvin_engine::specctra::SpecctraDb;
 
-const ORACLE: &str = "D:/kelvin/oracle/specctra";
+use crate::fs_util::{kicad_ref, oracle_dir};
 
-const SETS: [(&str, &str); 2] = [("dsn", "D:/kelvin/ref/kicad/demos"), ("dsn-qa", "D:/kelvin/ref/kicad/qa/data")];
+fn specctra_oracle() -> PathBuf {
+    oracle_dir("specctra")
+}
+
+const SETS: [(&str, &str); 2] = [("dsn", "demos"), ("dsn-qa", "qa/data")];
 
 struct Case {
     stem: String,
-    root: &'static str,
+    root: PathBuf,
     board: PathBuf,
     dsn: PathBuf,
 }
@@ -48,15 +52,16 @@ fn boards_under(dir: &Path, found: &mut Vec<PathBuf>) {
 
 fn cases(filter: Option<&str>) -> Vec<Case> {
     let mut cases = Vec::new();
-    for (oracle_dir, root) in SETS {
+    for (oracle_set, under_ref) in SETS {
+        let root = kicad_ref().join(under_ref);
         let mut boards = Vec::new();
-        boards_under(Path::new(root), &mut boards);
+        boards_under(&root, &mut boards);
         boards.sort();
         for board in boards {
-            let stem = oracle_stem(Path::new(root), &board);
-            let dsn = Path::new(ORACLE).join(oracle_dir).join(format!("{stem}.dsn"));
+            let stem = oracle_stem(&root, &board);
+            let dsn = specctra_oracle().join(oracle_set).join(format!("{stem}.dsn"));
             if dsn.is_file() && filter.is_none_or(|filter| stem.contains(filter)) {
-                cases.push(Case { stem, root, board, dsn });
+                cases.push(Case { stem, root: root.clone(), board, dsn });
             }
         }
     }
@@ -202,7 +207,7 @@ fn make_session(stem: &str, dsn: &str) -> Result<String, String> {
 }
 
 pub fn ses_make(rest: &[&str]) -> ExitCode {
-    let dir = Path::new(ORACLE).join("ses");
+    let dir = specctra_oracle().join("ses");
     if let Err(error) = fs::create_dir_all(&dir) {
         println!("cannot create {}: {error}", dir.display());
         return ExitCode::FAILURE;
@@ -213,7 +218,7 @@ pub fn ses_make(rest: &[&str]) -> ExitCode {
         let session = fs::read_to_string(&case.dsn).map_err(|error| error.to_string()).and_then(|dsn| make_session(&case.stem, &dsn));
         match session.and_then(|text| fs::write(dir.join(format!("{}.ses", case.stem)), text).map_err(|error| error.to_string())) {
             Ok(()) => {
-                let _ = writeln!(list, "{}|{}", case.root, relative(Path::new(case.root), &case.board));
+                let _ = writeln!(list, "{}|{}", case.root.display(), relative(&case.root, &case.board));
                 println!("wrote {}.ses", case.stem);
             }
             Err(error) => {
@@ -273,8 +278,8 @@ fn canonical_board(text: &str, source: &str) -> (Vec<String>, Vec<String>) {
 pub fn ses_compare(rest: &[&str]) -> ExitCode {
     let (mut equal, mut different, mut failed, mut no_oracle) = (0, 0, 0, 0);
     for case in cases(rest.first().copied()) {
-        let ses = Path::new(ORACLE).join("ses").join(format!("{}.ses", case.stem));
-        let oracle = Path::new(ORACLE).join("ses-board").join(format!("{}.kicad_pcb", case.stem));
+        let ses = specctra_oracle().join("ses").join(format!("{}.ses", case.stem));
+        let oracle = specctra_oracle().join("ses-board").join(format!("{}.kicad_pcb", case.stem));
         let (Ok(session), Ok(expected)) = (fs::read_to_string(&ses), fs::read_to_string(&oracle)) else {
             println!("none  {}: no session or no KiCad board", case.stem);
             no_oracle += 1;

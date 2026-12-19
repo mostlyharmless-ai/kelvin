@@ -16,14 +16,13 @@ Issues are public. Try reproducing the problem with the bundled PIC programmer d
 
 Fork Kelvin and branch from `main`. The [code map](docs/development.md#code-map) points to the crate that owns each part of the app. For a documentation fix, check the rendered Markdown and links. You can skip the Rust build.
 
-For Rust changes, install stable Rust and run these commands from the repository root in a POSIX shell. Kelvin needs an explicit build directory.
+For Rust changes, install stable Rust and run this command from the repository root.
 
 ```sh
-export CARGO_TARGET_DIR="$HOME/kelvin-build/target"
 cargo +stable check --locked --workspace --all-targets
 ```
 
-In PowerShell, set `$env:CARGO_TARGET_DIR = "$HOME\kelvin-build\target"` before running the same Cargo command. See [Build and test Kelvin](docs/development.md) for the desktop app, CLI and stock KiCad libraries.
+Builds go to `target/` unless you set a build directory. Copy `.cargo/local.toml.example` to `.cargo/local.toml` to set it and the paths that the KiCad comparison gates use. That file is git-ignored. See [Build and test Kelvin](docs/development.md) for the desktop app, CLI and stock KiCad libraries.
 
 Keep the change focused. Follow the surrounding code and the [repository rules](AGENTS.md#code-rules). When porting KiCad, name the KiCad 10.0.8 source file on the first line and preserve its rounding, ordering and file formats. Check [documented deviations](docs/deviations.md) before changing compatibility behavior.
 

@@ -13,7 +13,7 @@ use super::project_import_board::SourceLibraries;
 use super::project_import_libs::{add_local_libraries, source_library_nicknames};
 
 fn corpus(relative: &str) -> PathBuf {
-    PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/qa/data/pcbnew/plugins/altium").join(relative)
+    PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/qa/data/pcbnew/plugins/altium").join(relative)
 }
 
 fn private_dir(name: &str) -> PathBuf {

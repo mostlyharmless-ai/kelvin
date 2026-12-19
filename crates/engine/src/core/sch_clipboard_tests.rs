@@ -50,7 +50,7 @@ fn resistor_schematic(name: &str) -> Engine {
 }
 
 fn corpus_project(name: &str, project: &str) -> Engine {
-    let source = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/qa/data/eeschema").join(project);
+    let source = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/qa/data/eeschema").join(project);
     let dir = crate::test_ref::scratch(&format!("clipboard-{name}"));
     for entry in std::fs::read_dir(&source).unwrap().flatten() {
         std::fs::copy(entry.path(), dir.join(entry.file_name())).unwrap();

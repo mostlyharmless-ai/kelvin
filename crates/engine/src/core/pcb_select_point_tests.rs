@@ -108,7 +108,7 @@ fn a_pick_cache_carried_over_an_edit_of_one_footprint_equals_a_fresh_one() {
     use super::PickGeometry;
     use super::pcb_item::move_footprint;
 
-    let file = std::path::PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/demos/pic_programmer/pic_programmer.kicad_pcb");
+    let file = std::path::PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/demos/pic_programmer/pic_programmer.kicad_pcb");
     let before = crate::pcb::parse_board(&std::fs::read_to_string(file).unwrap()).unwrap();
     let old = Arc::new(PickGeometry::new(&before));
     old.fill(&before, || true);
@@ -151,7 +151,7 @@ fn a_pick_cache_carried_over_deletes_undos_and_moves_equals_a_fresh_one_after_ea
         geometry.warm(board, &texts, 2_000.0);
     };
     for name in ["pic_programmer", "video"] {
-        let file = std::path::PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join(format!("kicad/demos/{name}/{name}.kicad_pcb"));
+        let file = std::path::PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join(format!("kicad/demos/{name}/{name}.kicad_pcb"));
         let start = crate::pcb::parse_board(&std::fs::read_to_string(file).unwrap()).unwrap();
         let largest = (0..start.footprints.len()).max_by_key(|&f| start.footprints[f].pads.len()).unwrap();
         let other = (largest + 1) % start.footprints.len();

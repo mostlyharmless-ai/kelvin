@@ -8,7 +8,6 @@ use crate::design_blocks::copy_project;
 use crate::kipy::{clean_path, work_root, wx_python};
 use crate::netlist::run_captured;
 
-const PLUGIN_FIXTURES: &str = "D:/kelvin/plugin-fixtures";
 const PLUGIN_LIST: &str = include_str!("../fixtures/pcbnew/plugins.txt");
 const SCRIPT: &str = include_str!("../fixtures/kipy/wx_plugins.py");
 const BOARD: &str = "demos/pic_programmer/pic_programmer.kicad_pcb";
@@ -27,7 +26,7 @@ fn package_folder() -> PathBuf {
 }
 
 fn install_plugins(work: &Path) -> Result<PathBuf, String> {
-    let fixtures = env::var_os("KELVIN_PLUGIN_FIXTURES").map_or_else(|| PathBuf::from(PLUGIN_FIXTURES), PathBuf::from);
+    let fixtures = env::var_os("KELVIN_PLUGIN_FIXTURES").map_or_else(|| crate::fs_util::data_dir("plugin-fixtures"), PathBuf::from);
     let thirdparty = work.join("3rdparty");
     for line in PLUGIN_LIST.lines().filter(|line| !line.starts_with('#')) {
         let mut fields = line.split_whitespace();

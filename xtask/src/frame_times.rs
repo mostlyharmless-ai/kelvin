@@ -62,7 +62,7 @@ pub fn run(args: &[&str]) -> ExitCode {
         }
         i += 2;
     }
-    let source = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join(BOARD);
+    let source = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join(BOARD);
     let work = env::temp_dir().join("frame-times");
     let project = match copy_project(&source, &work.join("board")) {
         Ok(project) => project,

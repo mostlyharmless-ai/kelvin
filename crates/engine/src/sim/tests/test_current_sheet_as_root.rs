@@ -6,7 +6,7 @@ use crate::jobs::SchNetlistFormat;
 use crate::sch::netlist::with_netlist;
 
 fn mainsheet() -> PathBuf {
-    PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/demos/simulation/subsheets/mainsheet.kicad_sch")
+    PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/demos/simulation/subsheets/mainsheet.kicad_sch")
 }
 
 fn items(text: &str) -> Vec<String> {

@@ -51,7 +51,7 @@ fn copy_dir(source: &Path, target: &Path) {
 }
 
 fn pic_programmer_copy(name: &str) -> PathBuf {
-    let source = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/demos/pic_programmer");
+    let source = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/demos/pic_programmer");
     let directory = scratch(name);
     copy_dir(&source, &directory);
     directory
@@ -316,7 +316,7 @@ fn flip_items_flips_a_pad_and_a_group_and_a_second_flip_restores_them() {
             });
             (server, directory, pad, case.board_file, read)
         } else {
-            let source = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/qa/data/pcbnew");
+            let source = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/qa/data/pcbnew");
             let directory = scratch("flip-group");
             for name in ["groups_load_save.kicad_pcb", "groups_load_save.kicad_pro"] {
                 fs::copy(source.join(name), directory.join(name)).expect("the file is copied");
@@ -352,7 +352,7 @@ fn hit_test_answers_a_table_cell_a_reference_image_and_a_tuning_pattern() {
     use kelvin_engine::pcb::footprint_bbox::reference_image_bbox;
     use kelvin_engine::pcb::item::Drawing;
     use kelvin_engine::pcb::track::BoardTrack;
-    let source = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/qa/data/pcbnew");
+    let source = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/qa/data/pcbnew");
     let directory = scratch("hit-test");
     for name in ["api_kitchen_sink.kicad_pcb", "api_kitchen_sink.kicad_pro"] {
         fs::copy(source.join(name), directory.join(name)).expect("the file is copied");
@@ -410,7 +410,7 @@ fn hit_test_answers_a_table_cell_a_reference_image_and_a_tuning_pattern() {
 #[test]
 fn save_selection_to_string_of_a_table_cell_id_writes_the_whole_table_as_kicad_selects_the_table() {
     use kelvin_engine::pcb::item::Drawing;
-    let source = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/qa/data/pcbnew");
+    let source = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/qa/data/pcbnew");
     let directory = scratch("selection-table");
     for name in ["api_kitchen_sink.kicad_pcb", "api_kitchen_sink.kicad_pro"] {
         fs::copy(source.join(name), directory.join(name)).expect("the file is copied");

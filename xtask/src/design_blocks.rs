@@ -113,7 +113,7 @@ fn run_oracle(command: &mut Command, file: &Path, limit: Duration) -> Result<Str
 }
 
 fn kicad_python() -> Result<PathBuf, String> {
-    Ok(crate::kicad_cli::install().join("bin/python.exe"))
+    Ok(crate::kicad_cli::python_program())
 }
 
 fn mask_new_ids(text: &str, source_ids: &BTreeSet<String>) -> String {
@@ -201,7 +201,7 @@ fn sheet_case(rel: &str, root: &Path, tally: &mut Tally) -> Result<(), String> {
 }
 
 pub fn gate() -> ExitCode {
-    let root = PathBuf::from(env::var("KELVIN_DESIGN_BLOCKS").unwrap_or_else(|_| "D:/kelvin/design-blocks/gate".to_string()));
+    let root = env::var_os("KELVIN_DESIGN_BLOCKS").map_or_else(|| crate::fs_util::data_dir("design-blocks/gate"), PathBuf::from);
     let started = Instant::now();
     let mut tally = Tally::default();
     for rel in BOARDS {

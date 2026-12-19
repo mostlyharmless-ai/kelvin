@@ -254,7 +254,7 @@ fn readers_of_a_footprint_library_never_see_it_missing_while_a_writer_churns_it(
 
 #[test]
 fn library_table_rows_of_the_other_plugin_types_read_through_their_plugins() {
-    let reference = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/qa/data");
+    let reference = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/qa/data");
     let sources = [
         ("Sparks", "Eagle", reference.join("pcbnew/plugins/eagle/lbr/SparkFun-GPS.lbr")),
         ("Esp", "Altium Designer", reference.join("pcbnew/plugins/altium/pcblib/Tracks.v6.PcbLib")),

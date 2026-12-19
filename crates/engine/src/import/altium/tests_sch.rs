@@ -24,7 +24,7 @@ use crate::sch::wires::symbol_pins;
 use crate::geom::V2;
 
 fn corpus(relative: &str) -> PathBuf {
-    PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/qa/data").join(relative)
+    PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/qa/data").join(relative)
 }
 
 fn private_dir(name: &str) -> PathBuf {

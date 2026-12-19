@@ -97,8 +97,8 @@ fn vertices(cache: &Cache) -> usize {
 }
 
 pub fn render_cache_compare(filter: Option<&str>) -> ExitCode {
-    let ref_root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad");
-    let oracle_root = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/config.toml")).join("upgrade/pcb-io");
+    let ref_root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad");
+    let oracle_root = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/local.toml")).join("upgrade/pcb-io");
     let mut different_files = 0;
     for relative in RENDER_CACHE_BOARDS.iter().filter(|r| filter.is_none_or(|f| r.contains(f))) {
         let source = fs::read_to_string(ref_root.join(relative)).expect("a corpus board");

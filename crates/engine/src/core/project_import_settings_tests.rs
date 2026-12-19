@@ -9,7 +9,7 @@ use super::project::project_op;
 
 #[test]
 fn the_net_classes_and_design_rules_of_an_eagle_board_reach_the_project_file() {
-    let reference = std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml");
+    let reference = std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml");
     let source = PathBuf::from(reference).join("kicad/qa/data/pcbnew/plugins/eagle/Adafruit-AHT20-PCB/Adafruit AHT20 Temperature & Humidity.brd");
     let directory = crate::test_ref::scratch("project-settings");
     let project = directory.join("imported.kicad_pro");
@@ -35,7 +35,7 @@ fn private_directory(name: &str) -> PathBuf {
 }
 
 fn reference(relative: &str) -> PathBuf {
-    Path::new(&std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/qa/data").join(relative)
+    Path::new(&std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/qa/data").join(relative)
 }
 
 #[test]
@@ -102,7 +102,7 @@ fn a_board_of_another_tool_replaces_the_board_of_an_existing_project_and_hands_i
 
 #[test]
 fn an_eagle_board_resolves_every_footprint_to_the_generated_cache() {
-    let reference = std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml");
+    let reference = std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml");
     let source = PathBuf::from(reference).join("kicad/qa/data/eeschema/io/eagle/eagle-import-testfile.brd");
     let directory = private_directory("eagle-cache");
     let project = directory.join("eagle_test.kicad_pro");
@@ -229,7 +229,7 @@ fn a_board_without_a_hidden_layer_or_visible_elements_leaves_the_local_settings_
 
 #[test]
 fn the_import_of_an_eagle_board_writes_no_view_into_the_local_settings() {
-    let reference = std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml");
+    let reference = std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml");
     let source = PathBuf::from(reference).join("kicad/qa/data/pcbnew/plugins/eagle/Adafruit-AHT20-PCB/Adafruit AHT20 Temperature & Humidity.brd");
     let directory = private_directory("eagle-view");
     let project = directory.join("imported.kicad_pro");

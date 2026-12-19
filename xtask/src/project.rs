@@ -54,7 +54,7 @@ enum Outcome {
 }
 
 fn roots() -> Vec<PathBuf> {
-    let reference = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad");
+    let reference = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad");
     let mut roots = vec![reference.join("demos"), reference.join("qa/data")];
     roots.extend(stock_data_dir().map(|stock| stock.join("template")));
     roots

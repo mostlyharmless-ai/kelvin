@@ -2,7 +2,7 @@ use std::path::{Path, PathBuf};
 use std::{env, fs};
 
 pub(crate) fn ref_dir() -> PathBuf {
-    PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml"))
+    PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml"))
 }
 
 pub(crate) fn kicad_ref() -> PathBuf {
@@ -10,11 +10,15 @@ pub(crate) fn kicad_ref() -> PathBuf {
 }
 
 pub(crate) fn oracle_root() -> PathBuf {
-    PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/config.toml"))
+    PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/local.toml"))
 }
 
 pub(crate) fn oracle_dir(name: &str) -> PathBuf {
     oracle_root().join(name)
+}
+
+pub(crate) fn data_dir(name: &str) -> PathBuf {
+    PathBuf::from(env::var("KELVIN_DATA").expect("KELVIN_DATA is set in .cargo/local.toml")).join(name)
 }
 
 fn named<'a>(doing: &'a str, path: &'a Path) -> impl Fn(std::io::Error) -> std::io::Error + 'a {

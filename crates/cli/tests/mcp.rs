@@ -61,7 +61,7 @@ impl Drop for Client {
 }
 
 fn copy_demo(name: &str) -> PathBuf {
-    let reference = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set (see .cargo/config.toml)"));
+    let reference = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set (see .cargo/local.toml)"));
     let source = reference.join("kicad/demos").join(name);
     let target = std::env::temp_dir().join(format!("engine-core-mcp-{}", std::process::id())).join(name);
     let _ = std::fs::remove_dir_all(&target);
@@ -221,7 +221,7 @@ fn a_save_of_a_schematic_without_a_project_warns_of_its_bus_aliases_and_project_
 }
 
 fn reference_file(name: &str) -> PathBuf {
-    PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set (see .cargo/config.toml)")).join("kicad/demos/complex_hierarchy").join(name)
+    PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set (see .cargo/local.toml)")).join("kicad/demos/complex_hierarchy").join(name)
 }
 
 fn mm(nanometres: i64) -> String {

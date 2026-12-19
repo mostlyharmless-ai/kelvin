@@ -7,7 +7,7 @@ use super::super::Engine;
 const STUB: &str = "3b4eed65-c7c5-4efe-babc-151ad52f99ad";
 
 fn sallen_key(name: &str) -> Engine {
-    let source = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/demos/simulation/sallen_key/sallen_key.kicad_sch");
+    let source = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/demos/simulation/sallen_key/sallen_key.kicad_sch");
     let dir = crate::test_ref::scratch(&format!("net-collision-{name}"));
     let file = dir.join("sallen_key.kicad_sch");
     std::fs::copy(source, &file).unwrap();

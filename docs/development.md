@@ -1,6 +1,6 @@
 # Build and test Kelvin
 
-Use a Rust toolchain with the 2024 edition. Set `CARGO_TARGET_DIR` before you run Cargo. The workspace expects an explicit build directory.
+Use a Rust toolchain with the 2024 edition. Machine-specific settings go in `.cargo/local.toml`, which is git-ignored: copy `.cargo/local.toml.example` and set the build directory, the KiCad source checkout (`KELVIN_REF`), the oracle output (`KELVIN_ORACLE`), the gate data root (`KELVIN_DATA`) and a private KiCad settings folder (`KELVIN_KICAD_CONFIG`). Without `KICAD_CLI`, the gates use `kicad-cli` on the `PATH`, then the macOS app.
 
 ## Build from source
 
@@ -10,6 +10,8 @@ Run these commands from the repository root in a POSIX shell.
 export CARGO_TARGET_DIR="$HOME/kelvin-build/target"
 cargo build --locked --bin kelvin-app --bin kelvin
 ```
+
+Set `CARGO_TARGET_DIR` to the same folder as `build.target-dir` in `.cargo/local.toml`, or leave both unset to build in `target/`.
 
 A source build uses the stock libraries from a KiCad 10 installation. Set `KICAD_STOCK_DATA_HOME` to its `share/kicad` directory. For the following examples, set `PROJECT` to the absolute path of a copy of a `.kicad_pro` file.
 

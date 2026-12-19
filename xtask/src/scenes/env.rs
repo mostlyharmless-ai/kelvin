@@ -43,7 +43,9 @@ pub(super) fn apply_machine_env() {
             "/Applications/KiCad/KiCad.app/Contents/PlugIns/sim/libngspice.dylib",
         ]);
     } else if cfg!(windows) {
-        set_ngspice(&["D:/KiCad/bin/ngspice.dll"]);
+        set_ngspice(&[&crate::kicad_cli::install().join("bin/ngspice.dll").to_string_lossy()]);
+    } else {
+        set_ngspice(&["/usr/lib/libngspice.so.0", "/usr/lib/x86_64-linux-gnu/libngspice.so.0", "/usr/local/lib/libngspice.so.0"]);
     }
     let stock = crate::kicad_cli::stock();
     for (key, folder) in [

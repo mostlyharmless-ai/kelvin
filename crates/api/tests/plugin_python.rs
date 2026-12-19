@@ -5,7 +5,7 @@ use std::sync::{Arc, Mutex};
 use kelvin_api::plugin::{PluginActionScope, PluginManager};
 
 fn schema_file() -> PathBuf {
-    let path = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set (see .cargo/config.toml)")).join("kicad/api/schemas/api.v1.schema.json");
+    let path = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set (see .cargo/local.toml)")).join("kicad/api/schemas/api.v1.schema.json");
     assert!(path.is_file(), "the KiCad schema is at {path:?} under KELVIN_REF");
     path
 }

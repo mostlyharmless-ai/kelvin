@@ -39,7 +39,7 @@ fn run_test(path: &PathBuf) -> Result<Comparison, String> {
 
 pub fn regressions(kicad7: bool) -> ExitCode {
     let root = if kicad7 {
-        PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/qa/data/pcbnew/pns_regressions")
+        PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/qa/data/pcbnew/pns_regressions")
     } else {
         PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("fixtures/pns")
     };

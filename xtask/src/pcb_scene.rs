@@ -77,7 +77,7 @@ struct Score {
 }
 
 fn boards() -> Vec<PathBuf> {
-    let root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad");
+    let root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad");
     let mut list: Vec<PathBuf> = Vec::new();
     for entry in fs::read_dir(root.join("demos")).expect("demos directory").flatten() {
         if entry.path().is_dir() {
@@ -436,7 +436,7 @@ fn compare_layer_once(board: &Path, layer: &str, svg_path: &Path, work: &Path, p
 }
 
 pub fn compare(filter: Option<&str>) -> ExitCode {
-    let oracle = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/config.toml")).join("pcb-scene");
+    let oracle = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/local.toml")).join("pcb-scene");
     let run = scratch("pcb-scene");
     let profile = scratch("edge-pcb-scene");
     if !pcb_snap().exists() {
