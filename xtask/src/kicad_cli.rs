@@ -18,13 +18,18 @@ fn program() -> PathBuf {
         return PathBuf::from(program);
     }
     let name = format!("kicad-cli{}", env::consts::EXE_SUFFIX);
+    let fallback = if cfg!(target_os = "macos") { PathBuf::from(MAC_PROGRAM) } else { Path::new("/usr/bin").join(&name) };
     env::var_os("PATH")
         .iter()
         .flat_map(env::split_paths)
         .map(|dir| dir.join(&name))
-        .chain(cfg!(target_os = "macos").then(|| PathBuf::from(MAC_PROGRAM)))
         .find(|path| path.is_file())
-        .expect("set KICAD_CLI in .cargo/local.toml or put kicad-cli on the PATH")
+        .and_then(|path| std::fs::canonicalize(path).ok())
+        .unwrap_or(fallback)
+}
+
+pub fn private_config() -> PathBuf {
+    env::var_os("KELVIN_KICAD_CONFIG").filter(|folder| !folder.is_empty()).map_or_else(|| env::temp_dir().join("kelvin-kicad-config"), PathBuf::from)
 }
 
 pub fn install() -> PathBuf {
@@ -71,7 +76,7 @@ pub fn agent_wrappers() -> [(&'static str, String); 2] {
 }
 
 pub fn private_environment() -> [(&'static str, PathBuf); 2] {
-    let private = PathBuf::from(env::var("KELVIN_KICAD_CONFIG").expect("KELVIN_KICAD_CONFIG is set in .cargo/local.toml"));
+    let private = private_config();
     let set = |name: &str| env::var_os(name).filter(|folder| !folder.is_empty()).map(PathBuf::from);
     [
         ("KICAD_CONFIG_HOME", set("KICAD_CONFIG_HOME").unwrap_or_else(|| private.clone())),

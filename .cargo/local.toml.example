@@ -12,7 +12,7 @@ KELVIN_REF = "/home/you/kelvin-data/ref"
 KELVIN_ORACLE = "/home/you/kelvin-data/oracle"
 # Root for gate fixtures and outputs: plot-out, plugin-fixtures, kipy-venv, footprint-assignment, design-blocks, symbol-editor.
 KELVIN_DATA = "/home/you/kelvin-data"
-# Private KiCad settings for kicad-cli, so gates never rewrite your own KiCad settings.
+# Private KiCad settings for kicad-cli, so gates never rewrite your own KiCad settings (default: kelvin-kicad-config in the temp folder).
 KELVIN_KICAD_CONFIG = "/home/you/kelvin-data/kicad-config"
 
 # Optional. Without KICAD_CLI, xtask uses kicad-cli on the PATH, then the macOS app.
