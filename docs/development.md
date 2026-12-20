@@ -68,6 +68,11 @@ cargo xtask comments
 
 The round-trip and oracle checks compare Kelvin’s output with KiCad on its demo and test projects. [AGENTS.md](../AGENTS.md) describes the reference data, environment variables and verification rules.
 
+`kicad-cli` gets KiCad's stock symbol and footprint tables in its private settings folder on first use. Two gates need one download, after which every gate runs offline:
+
+- `cargo xtask kipy`: run it once with `KELVIN_OFFLINE=0` to build `<KELVIN_DATA>/kipy-venv` from the hashed pins in `xtask/fixtures/kipy/requirements.txt`. The wx venv of `kipy-wx` needs a wxPython wheel, which PyPI has for Windows and macOS only.
+- `cargo xtask pcbnew-compare --plugins`: extract the zips listed in `xtask/fixtures/pcbnew/plugins.txt` to `<KELVIN_DATA>/plugin-fixtures/x-<identifier>-<version>`, after checking each sha256.
+
 ## Code map
 
 | Path | Responsibility |

@@ -237,6 +237,9 @@ fn private_copy(board: &Path, work: &Path, copied: &mut Option<PathBuf>) -> Path
                 fs::copy(&path, work.join(entry.file_name())).expect("copy a project file");
             }
         }
+        for name in super::erc::referenced_subdirectories(project_dir) {
+            super::erc::copy_dir(&project_dir.join(&name), &work.join(&name));
+        }
         *copied = Some(project_dir.to_path_buf());
     }
     work.join(board.file_name().expect("a board file has a name"))

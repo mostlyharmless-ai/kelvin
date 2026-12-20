@@ -488,6 +488,9 @@ fn run_kicad_check(kind: &str, design: &Path, out: &Path, work: &Path) -> bool {
             fs::copy(&path, work.join(entry.file_name())).expect("copy project file");
         }
     }
+    for name in erc::referenced_subdirectories(project_dir) {
+        erc::copy_dir(&project_dir.join(&name), &work.join(&name));
+    }
     fs::create_dir_all(out.parent().expect("a file has a parent")).expect("create oracle directory");
     let mut command = crate::kicad_cli::command();
     command.args(if kind == "drc" { ["pcb", "drc"] } else { ["sch", "erc"] });

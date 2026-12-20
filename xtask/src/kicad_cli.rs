@@ -49,7 +49,8 @@ pub fn stock() -> PathBuf {
 }
 
 pub fn stock_tables() -> Result<[PathBuf; 2], String> {
-    std::iter::once(stock())
+    program().parent().and_then(Path::parent).map(|_| stock())
+        .into_iter()
         .chain(kelvin_engine::project::env_vars::stock_data_dir())
         .map(|dir| ["sym-lib-table", "fp-lib-table"].map(|name| dir.join("template").join(name)))
         .find(|tables| tables.iter().all(|path| path.is_file()))
@@ -58,10 +59,15 @@ pub fn stock_tables() -> Result<[PathBuf; 2], String> {
 
 pub fn install_tables(config: &Path) -> Result<(), String> {
     let version = config.join("10.0");
+    if ["sym-lib-table", "fp-lib-table"].iter().all(|name| version.join(name).is_file()) {
+        return Ok(());
+    }
     std::fs::create_dir_all(&version).map_err(|e| e.to_string())?;
     for table in stock_tables()? {
         let target = version.join(table.file_name().expect("a stock table has a name"));
-        std::fs::copy(&table, target).map_err(|e| format!("copy {}: {e}", table.display()))?;
+        if !target.is_file() {
+            std::fs::copy(&table, target).map_err(|e| format!("copy {}: {e}", table.display()))?;
+        }
     }
     Ok(())
 }
@@ -85,8 +91,16 @@ pub fn private_environment() -> [(&'static str, PathBuf); 2] {
 }
 
 pub fn command() -> Command {
+    static TABLES: std::sync::Once = std::sync::Once::new();
+    let environment = private_environment();
+    TABLES.call_once(|| {
+        let config = &environment[0].1;
+        if let Err(reason) = install_tables(config) {
+            eprintln!("kicad-cli library tables in {}: {reason}", config.display());
+        }
+    });
     let mut command = Command::new(program());
-    command.envs(private_environment());
+    command.envs(environment);
     command
 }
 
