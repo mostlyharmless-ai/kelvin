@@ -91,3 +91,91 @@ Title: Session: cargo-local-config, kicad-cli-portability, erc-oracle-gates
 }
 
 <!-- Entry-ID: 01MA9WMXJGEFB024Y9QYACFDKT -->
+
+---
+Entry: Pulse Hook (jay) 2026-12-20T18:17:54.474824+00:00
+Index: 1
+Role: scribe
+Type: Note
+Title: Session: kelvin-test-gates, kicad-cli-oracle, kipy-venv-setup
+
+{
+  "record_kind": "extracted_theme",
+  "theme_status": "extracted",
+  "author_id": "jay",
+  "repo_id": "kelvin",
+  "branch": "main",
+  "session_id": "9e14bd3f-4f72-451c-b570-6ec73ea512ce",
+  "captured_at": "2026-12-20T18:17:50.367227+00:00",
+  "summary_hash": "sha256t16:cb9044eef42cb462",
+  "technical_focus": [
+    "kelvin-test-gates",
+    "kicad-cli-oracle",
+    "kipy-venv-setup",
+    "linux-macos-portability",
+    "app-build-and-run"
+  ],
+  "session_intent": "Prepare the Kelvin Rust port for testing on Linux by running and fixing the oracle/comparison gates, then build and launch the app.",
+  "observations": [
+    {
+      "kind": "pr_merged",
+      "text": "PR #1 (ce432d5c3) merged, making the development setup portable to Linux and macOS."
+    },
+    {
+      "kind": "pr_merged",
+      "text": "PR #2 (ee288ec03) merged with 5/5 CI jobs passing, covering the gate fixes, stock table install, kipy venv hashes and docs."
+    },
+    {
+      "kind": "problem",
+      "text": "kipy gate failed three ways: broken board_jobs_pb2 import, get_kicad_binary_path returning /usr/bin/pcbnew on Linux, and missing GetEmbeddedFiles in kicad-python 0.8.0."
+    },
+    {
+      "kind": "problem",
+      "text": "pcbnew-compare is blocked because the distro KiCad oracle aborts on _GLIBCXX_ASSERTIONS UB probes and Kelvin's live project lock refuses the second LoadBoard."
+    },
+    {
+      "kind": "insight",
+      "text": "A plain recursive copy of the KiCad reference would move ~44 GB, so referenced_subdirectories was used to copy only the subfolders actually referenced by each project."
+    },
+    {
+      "kind": "insight",
+      "text": "Installing stock KiCad library tables lazily inside kicad_cli::command() behind a Once avoids printing warnings on every xtask command in CI."
+    },
+    {
+      "kind": "decision",
+      "text": "Stopped chasing the pcbnew-compare oracle aborts after the second UB probe, per the user's instruction to avoid corner cases and diminishing returns."
+    },
+    {
+      "kind": "decision",
+      "text": "Dismissed the Codex review finding about symlink loops in copy_dir, since the code predates the change and the corpus has none."
+    },
+    {
+      "kind": "procedure",
+      "text": "Gate workflow: run oracle erc/drc, then erc-compare and drc-compare, kipy, and the code checks, with kicad-cli always invoked through crate::kicad_cli::command() and a private KICAD_CONFIG_HOME."
+    },
+    {
+      "kind": "lesson",
+      "text": "The kipy venv needs one run with KELVIN_OFFLINE=0 to install hash-pinned wheels, and wxPython has no Linux wheel so kipy-wx cannot run here."
+    },
+    {
+      "kind": "lesson",
+      "text": "kelvin_binary() requires kelvin to be built with the same profile as xtask, e.g. cargo build -j 4 -p kelvin-cli -p xtask."
+    },
+    {
+      "kind": "opened_loops",
+      "text": "Kelvin's live project lock regression (claim.rs) blocks pcbnew-compare and --plugins and was reported but not fixed."
+    },
+    {
+      "kind": "opened_loops",
+      "text": "Remaining erc-compare and drc-compare differences are all Kelvin logic issues (unit net ordering, sub-sheet pin_not_connected, item attachment, clearance/shorting counts) left for future work."
+    },
+    {
+      "kind": "opened_loops",
+      "text": "The live kelvin-app window (PID 1127298) is running on the desktop and awaits the user's decision to drive or close it."
+    }
+  ],
+  "confidence": 0.9,
+  "extractor_version": "pulse-extractor-v1"
+}
+
+<!-- Entry-ID: 01MAAASBH7GS0H1JPX63DX16PV -->
