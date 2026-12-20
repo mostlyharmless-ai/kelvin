@@ -168,7 +168,7 @@ fn compare(source: &Value, written: &Value, path: &str, delta: &mut Delta) -> Re
 }
 
 fn job_sources() -> String {
-    let dir = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/common/jobs");
+    let dir = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/common/jobs");
     let mut text = String::new();
     for entry in fs::read_dir(&dir).unwrap_or_else(|e| panic!("{}: {e}", dir.display())).flatten() {
         if entry.path().extension().is_some_and(|e| e == "cpp") {

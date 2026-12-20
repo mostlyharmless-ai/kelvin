@@ -383,7 +383,7 @@ mod tests {
     }
 
     fn corpus_default_size(demo: &str, name: &str, minimum_diameter: Option<i32>) -> (i32, i32) {
-        let dir = std::path::PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/demos").join(demo);
+        let dir = std::path::PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/demos").join(demo);
         let engine = crate::core::Engine::open(&dir.join(format!("{name}.kicad_pcb"))).unwrap();
         let project = ProjectFile::parse(&std::fs::read_to_string(dir.join(format!("{name}.kicad_pro"))).unwrap()).unwrap();
         let board = engine.design().pcb();

@@ -11,8 +11,25 @@ const SOURCES_THAT_NAME_THE_PROGRAM: [&str; 4] = [
 
 pub const PROGRAM_ENV: &str = "KICAD_CLI";
 
+const MAC_PROGRAM: &str = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli";
+
 fn program() -> PathBuf {
-    PathBuf::from(env::var(PROGRAM_ENV).expect("KICAD_CLI is set in .cargo/config.toml"))
+    if let Some(program) = env::var_os(PROGRAM_ENV).filter(|program| !program.is_empty()) {
+        return PathBuf::from(program);
+    }
+    let name = format!("kicad-cli{}", env::consts::EXE_SUFFIX);
+    let fallback = if cfg!(target_os = "macos") { PathBuf::from(MAC_PROGRAM) } else { Path::new("/usr/bin").join(&name) };
+    env::var_os("PATH")
+        .iter()
+        .flat_map(env::split_paths)
+        .map(|dir| dir.join(&name))
+        .find(|path| path.is_file())
+        .and_then(|path| std::fs::canonicalize(path).ok())
+        .unwrap_or(fallback)
+}
+
+pub fn private_config() -> PathBuf {
+    env::var_os("KELVIN_KICAD_CONFIG").filter(|folder| !folder.is_empty()).map_or_else(|| env::temp_dir().join("kelvin-kicad-config"), PathBuf::from)
 }
 
 pub fn install() -> PathBuf {
@@ -20,9 +37,8 @@ pub fn install() -> PathBuf {
 }
 
 pub fn use_local_install() {
-    const MAC: &str = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli";
-    if cfg!(target_os = "macos") && !program().is_file() && Path::new(MAC).is_file() {
-        unsafe { env::set_var(PROGRAM_ENV, MAC) };
+    if cfg!(target_os = "macos") && !program().is_file() && Path::new(MAC_PROGRAM).is_file() {
+        unsafe { env::set_var(PROGRAM_ENV, MAC_PROGRAM) };
     }
     println!("scenes: env KICAD_CLI={}", program().display());
 }
@@ -60,7 +76,7 @@ pub fn agent_wrappers() -> [(&'static str, String); 2] {
 }
 
 pub fn private_environment() -> [(&'static str, PathBuf); 2] {
-    let private = PathBuf::from(env::var("KELVIN_KICAD_CONFIG").expect("KELVIN_KICAD_CONFIG is set in .cargo/config.toml"));
+    let private = private_config();
     let set = |name: &str| env::var_os(name).filter(|folder| !folder.is_empty()).map(PathBuf::from);
     [
         ("KICAD_CONFIG_HOME", set("KICAD_CONFIG_HOME").unwrap_or_else(|| private.clone())),
@@ -74,13 +90,16 @@ pub fn command() -> Command {
     command
 }
 
-pub fn python() -> (PathBuf, [(&'static str, PathBuf); 2]) {
-    let interpreter = if cfg!(target_os = "macos") {
+pub fn python_program() -> PathBuf {
+    if cfg!(target_os = "macos") {
         install().join("Frameworks/Python.framework/Versions/Current/bin/python3")
     } else {
         install().join("bin").join(if cfg!(windows) { "python.exe" } else { "python3" })
-    };
-    (interpreter, private_environment())
+    }
+}
+
+pub fn python() -> (PathBuf, [(&'static str, PathBuf); 2]) {
+    (python_program(), private_environment())
 }
 
 pub fn journey(kind: &str, input: &str, output: &str) -> ExitCode {

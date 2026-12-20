@@ -23,8 +23,6 @@ const CALLS: &str = include_str!("kipy_calls.py");
 const PLUGIN: &str = include_str!("kipy_plugin.py");
 const PLUGIN_ACTION: &str = "org.kelvin.gate.report";
 pub(crate) const BOARDS: &[&str] = &["demos/interf_u/interf_u.kicad_pcb", "demos/pic_programmer/pic_programmer.kicad_pcb"];
-const DEFAULT_VENV: &str = "C:/kelvin-build/kipy-venv";
-const DEFAULT_WX_VENV: &str = "C:/kelvin-build/plugin-venv";
 const INSTALL_LIMIT: Duration = Duration::from_secs(600);
 const RUN_LIMIT: Duration = Duration::from_secs(600);
 
@@ -124,15 +122,15 @@ fn pinned_packages(requirements: &'static str) -> Vec<&'static str> {
 }
 
 pub(crate) fn kipy_python(work: &Path) -> Result<PathBuf, String> {
-    pinned_python(work, "KELVIN_KIPY_VENV", DEFAULT_VENV, REQUIREMENTS_FILE, REQUIREMENTS)
+    pinned_python(work, "KELVIN_KIPY_VENV", "kipy-venv", REQUIREMENTS_FILE, REQUIREMENTS)
 }
 
 pub(crate) fn wx_python(work: &Path) -> Result<PathBuf, String> {
-    pinned_python(work, "KELVIN_PLUGIN_VENV", DEFAULT_WX_VENV, WX_REQUIREMENTS_FILE, WX_REQUIREMENTS)
+    pinned_python(work, "KELVIN_PLUGIN_VENV", "plugin-venv", WX_REQUIREMENTS_FILE, WX_REQUIREMENTS)
 }
 
-fn pinned_python(work: &Path, variable: &str, default_venv: &str, requirements_file: &str, requirements_text: &'static str) -> Result<PathBuf, String> {
-    let venv = env::var_os(variable).map_or_else(|| PathBuf::from(default_venv), PathBuf::from);
+fn pinned_python(work: &Path, variable: &str, default_venv_under_data: &str, requirements_file: &str, requirements_text: &'static str) -> Result<PathBuf, String> {
+    let venv = env::var_os(variable).map_or_else(|| crate::fs_util::data_dir(default_venv_under_data), PathBuf::from);
     let interpreter = interpreter_of(&venv);
     let log = work.join("python.log");
     let pins = pinned_packages(requirements_text);

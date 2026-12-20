@@ -104,7 +104,7 @@ fn problems(directory: &Path, variant: &str, gerbers_expected: usize) -> Vec<Str
 }
 
 pub fn run() -> ExitCode {
-    let root = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/config.toml")).join("fab");
+    let root = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/local.toml")).join("fab");
     let boards: Vec<PathBuf> = crate::corpus(&["kicad_pcb"]).into_iter().filter(|path| path.to_string_lossy().replace(std::path::MAIN_SEPARATOR, "/").contains("/demos/")).collect();
     let (mut checked, mut incomplete) = (0, 0);
     for board in &boards {

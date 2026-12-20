@@ -28,7 +28,7 @@ const DATE_MARKS: [&str; 5] = ["CreationDate", "\"date\"", "date 20", "created o
 const UUID_DIFFERS_WITHOUT_A_CACHE: &str = "component_classes/drc.json";
 
 pub fn run_boards(work: &Path) -> ExitCode {
-    let reference = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad");
+    let reference = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad");
     for board in BOARDS {
         let source = reference.join(format!("{board}.kicad_pcb"));
         let name = source.file_stem().expect("a board has a name").to_owned();

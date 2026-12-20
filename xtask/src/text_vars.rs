@@ -4,6 +4,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode, Stdio};
 use std::time::Duration;
 
+use crate::fs_util::{kicad_ref, oracle_dir};
 use crate::oracle_run::{is_known_failure, run_child};
 use kelvin_engine::pcb::board::Board;
 use kelvin_engine::pcb::footprint::Footprint;
@@ -12,11 +13,9 @@ use kelvin_engine::pcb::layer::{PcbLayerId, EDGE_CUTS};
 use kelvin_engine::pcb::text::{EdaText, FieldId};
 use kelvin_engine::pcb::text_vars;
 
-const OUT: &str = "D:/kelvin/oracle/text-vars";
-const REF: &str = "D:/kelvin/ref/kicad";
-const SCH_ORACLE: &str = "D:/kelvin/oracle/plot/default/svg";
-const SCH_ROOTS: &str = "D:/kelvin/oracle/plot_roots.txt";
-const PCB_BOARDS: &str = "D:/kelvin/oracle/text-vars/pcb_boards.txt";
+fn text_vars_out() -> PathBuf {
+    oracle_dir("text-vars")
+}
 
 pub fn run(args: &[&str]) -> ExitCode {
     match args {
@@ -141,14 +140,14 @@ fn svg_files(dir: &Path) -> Vec<String> {
 }
 
 fn sch(filter: Option<&str>) -> ExitCode {
-    let roots = fs::read_to_string(SCH_ROOTS).unwrap_or_default();
+    let roots = fs::read_to_string(oracle_dir("plot_roots.txt")).unwrap_or_default();
     let mut tally = Tally::default();
     let mut failed = Vec::new();
     for rel in roots.lines().filter(|line| !line.is_empty() && filter.is_none_or(|f| line.contains(f))) {
         let rel_path = Path::new(rel);
         let dir = rel_path.parent().unwrap_or(Path::new(""));
         let stem = rel_path.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
-        let oracle = Path::new(SCH_ORACLE).join(dir).join(&stem);
+        let oracle = oracle_dir("plot/default/svg").join(dir).join(&stem);
         let status = fs::read_to_string(oracle.join(".status")).unwrap_or_default();
         if !oracle.join(".done").exists() || status.trim() != "0" {
             let reason = if oracle.join(".done").exists() { format!("the oracle run ended with status {:?}", status.trim()) } else { "the oracle run did not end".to_string() };
@@ -159,13 +158,13 @@ fn sch(filter: Option<&str>) -> ExitCode {
             failed.push((rel.to_string(), format!("KICAD FAILED {rel}: {cut} is cut off")));
             continue;
         }
-        let out = Path::new(OUT).join("sch").join(dir).join(&stem);
+        let out = text_vars_out().join("sch").join(dir).join(&stem);
         let _ = fs::remove_dir_all(&out);
         let _ = fs::create_dir_all(&out);
         let argv: Vec<String> = ["kelvin", "sch", "export", "svg", "-o"]
             .into_iter()
             .map(String::from)
-            .chain([out.to_string_lossy().into_owned(), Path::new(REF).join(rel).to_string_lossy().into_owned()])
+            .chain([out.to_string_lossy().into_owned(), kicad_ref().join(rel).to_string_lossy().into_owned()])
             .collect();
         let outcome = super::execute_in_reference(&argv).unwrap_or_else(|panic| std::panic::resume_unwind(panic));
         if outcome.code != 0 {
@@ -182,7 +181,7 @@ fn sch(filter: Option<&str>) -> ExitCode {
 }
 
 fn boards(filter: Option<&str>) -> Vec<String> {
-    fs::read_to_string(PCB_BOARDS)
+    fs::read_to_string(text_vars_out().join("pcb_boards.txt"))
         .unwrap_or_default()
         .lines()
         .filter(|line| !line.is_empty() && filter.is_none_or(|f| line.contains(f)))
@@ -191,7 +190,7 @@ fn boards(filter: Option<&str>) -> Vec<String> {
 }
 
 fn work_dir(rel: &str) -> PathBuf {
-    Path::new(OUT).join("pcb").join(rel.trim_end_matches(".kicad_pcb"))
+    text_vars_out().join("pcb").join(rel.trim_end_matches(".kicad_pcb"))
 }
 
 fn read_board(path: &Path) -> Option<Board> {
@@ -209,7 +208,7 @@ fn pcb_oracle(filter: Option<&str>) -> ExitCode {
             println!("{rel}: cannot create {}: {error}", work.display());
             continue;
         }
-        let source = Path::new(REF).join(&rel);
+        let source = kicad_ref().join(&rel);
         let file_name = source.file_name().expect("a board path has a file name").to_owned();
         let mut copy_failed = false;
         for extension in ["kicad_pcb", "kicad_pro", "kicad_prl"] {

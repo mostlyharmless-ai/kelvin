@@ -1,0 +1,22 @@
+# Copy to .cargo/local.toml (git-ignored) and set the paths for this machine.
+# Cargo does not expand ~ or $HOME: write absolute paths, or use relative = true (relative to the repository).
+
+[build]
+target-dir = "target"
+
+[env]
+CARGO_TARGET_DIR = { value = "target", relative = true }
+
+# KiCad 10.0.8 source checkout at $KELVIN_REF/kicad, the corpus for roundtrip and oracle gates.
+KELVIN_REF = "/home/you/kelvin-data/ref"
+KELVIN_ORACLE = "/home/you/kelvin-data/oracle"
+# Root for gate fixtures and outputs: plot-out, plugin-fixtures, kipy-venv, footprint-assignment, design-blocks, symbol-editor.
+KELVIN_DATA = "/home/you/kelvin-data"
+# Private KiCad settings for kicad-cli, so gates never rewrite your own KiCad settings (default: kelvin-kicad-config in the temp folder).
+KELVIN_KICAD_CONFIG = "/home/you/kelvin-data/kicad-config"
+
+# Optional. Without KICAD_CLI, xtask uses kicad-cli on the PATH, then the macOS app.
+# KICAD_CLI = "/usr/bin/kicad-cli"
+# KICAD_CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
+# KELVIN_NGSPICE = "/usr/lib/libngspice.so.0"
+# KELVIN_NGSPICE = "/opt/homebrew/lib/libngspice.dylib"

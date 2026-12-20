@@ -140,7 +140,7 @@ fn every_corpus_sheet_opens_and_a_no_change_edit_writes_what_the_writer_writes()
 }
 
 fn template_sheets() -> Vec<String> {
-    let Ok(entries) = std::fs::read_dir("D:/KiCad/share/kicad/template") else { return Vec::new() };
+    let Some(Ok(entries)) = crate::project::env_vars::stock_data_dir().map(|stock| std::fs::read_dir(stock.join("template"))) else { return Vec::new() };
     let mut sheets: Vec<String> = entries.flatten().map(|entry| entry.path()).filter(|path| path.extension().is_some_and(|extension| extension == "kicad_wks")).filter_map(|path| std::fs::read_to_string(path).ok()).collect();
     sheets.sort();
     sheets

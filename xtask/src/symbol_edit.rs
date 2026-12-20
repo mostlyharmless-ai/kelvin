@@ -207,7 +207,7 @@ fn run_case(case: &Case, root: &Path) -> Result<Vec<(String, Option<String>)>, S
 }
 
 pub fn gate() -> ExitCode {
-    let root = PathBuf::from(env::var("KELVIN_SYMBOL_EDITOR").unwrap_or_else(|_| "D:/kelvin/symbol-editor/gate".to_string()));
+    let root = env::var_os("KELVIN_SYMBOL_EDITOR").map_or_else(|| crate::fs_util::data_dir("symbol-editor/gate"), PathBuf::from);
     let started = Instant::now();
     let (mut equal, mut different, mut failed) = (0, 0, 0);
     for case in CASES {

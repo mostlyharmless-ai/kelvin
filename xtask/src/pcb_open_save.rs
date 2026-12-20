@@ -40,7 +40,7 @@ struct Checked {
 }
 
 pub fn run(filter: Option<&str>) -> ExitCode {
-    let oracle_root = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/config.toml")).join("upgrade/pcb-io");
+    let oracle_root = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/local.toml")).join("upgrade/pcb-io");
     let work_root = env::temp_dir().join(format!("kelvin-pcb-open-save-{}", std::process::id()));
     let mut tally = Tally::default();
     for path in super::corpus(&["kicad_pcb"]) {

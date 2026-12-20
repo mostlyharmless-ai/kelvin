@@ -39,8 +39,8 @@ struct Report {
 }
 
 pub fn compare(filter: Option<&str>) -> ExitCode {
-    let ref_root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad");
-    let oracle_root = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/config.toml")).join("drc");
+    let ref_root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad");
+    let oracle_root = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/local.toml")).join("drc");
     let (mut reports, mut missing, mut errors) = (Vec::new(), 0, Vec::new());
     for path in super::corpus(&["kicad_pcb"]) {
         let relative = path.strip_prefix(&ref_root).expect("corpus files are under the reference root");
@@ -224,8 +224,8 @@ const D356_REFUSED: [&str; 3] = [
 ];
 
 pub fn ipc356_compare(filter: Option<&str>) -> ExitCode {
-    let ref_root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad");
-    let oracle_root = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/config.toml")).join("connectivity");
+    let ref_root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad");
+    let oracle_root = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/local.toml")).join("connectivity");
     let (mut equal, mut different, mut records, mut kicad_failed, mut refused, mut errors) = (0, Vec::new(), 0, Vec::new(), Vec::new(), Vec::new());
     for path in super::corpus(&["kicad_pcb"]) {
         let relative = path.strip_prefix(&ref_root).expect("corpus files are under the reference root");

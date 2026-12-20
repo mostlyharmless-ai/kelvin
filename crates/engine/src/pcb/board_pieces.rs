@@ -426,7 +426,7 @@ mod tests {
     }
 
     fn corpus_boards() -> Vec<PathBuf> {
-        let reference = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/qa/data/pcbnew");
+        let reference = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/qa/data/pcbnew");
         let mut paths: Vec<PathBuf> = QA_BOARDS.iter().map(|name| reference.join(format!("{name}.kicad_pcb"))).collect();
         for folder in std::fs::read_dir(crate::test_ref::reference("kicad/demos")).expect("the demos are read").flatten() {
             for file in std::fs::read_dir(folder.path()).into_iter().flatten().flatten() {

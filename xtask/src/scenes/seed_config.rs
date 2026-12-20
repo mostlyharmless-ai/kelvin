@@ -79,13 +79,7 @@ pub fn apply_recents(
 }
 
 pub fn apply_templates(reference: &Path) -> Result<Vec<(String, String)>, String> {
-    let mut candidates = vec![reference.join("kicad").join("template")];
-    if cfg!(windows) {
-        candidates.push(PathBuf::from("D:/KiCad/share/kicad/template"));
-    }
-    candidates.push(PathBuf::from(
-        "/Applications/KiCad/KiCad.app/Contents/SharedSupport/template",
-    ));
+    let candidates = [reference.join("kicad").join("template"), crate::kicad_cli::stock().join("template")];
     for candidate in candidates {
         let usable = candidate.is_dir()
             && std::fs::read_dir(&candidate).is_ok_and(|entries| {

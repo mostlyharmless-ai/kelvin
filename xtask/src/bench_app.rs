@@ -159,7 +159,7 @@ pub fn run(args: &[&str]) -> ExitCode {
 }
 
 fn prepare(boards: &[&str], work: &Path) -> Result<Vec<PathBuf>, String> {
-    let reference = PathBuf::from(env::var("KELVIN_REF").map_err(|_| "KELVIN_REF is not set (.cargo/config.toml)")?).join("kicad/demos");
+    let reference = PathBuf::from(env::var("KELVIN_REF").map_err(|_| "KELVIN_REF is not set (.cargo/local.toml)")?).join("kicad/demos");
     let mut projects = Vec::new();
     for board in boards {
         let bench = Path::new(BENCH_BOARDS).join(board);

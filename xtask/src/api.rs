@@ -173,8 +173,8 @@ fn first_difference(a: &Any, b: &Any) -> String {
 }
 
 pub fn compare(filter: Option<&str>) -> ExitCode {
-    let ref_root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad");
-    let oracle_root = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/config.toml")).join("ipc-api");
+    let ref_root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad");
+    let oracle_root = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/local.toml")).join("ipc-api");
     let socket = common_script::scratch("ipc-api-gate.sock");
     let config_home = common_script::config_home();
     let _ = fs::remove_dir_all(&config_home);

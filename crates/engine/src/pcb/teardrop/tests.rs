@@ -43,7 +43,7 @@ fn different_tracks_produce_different_teardrop_uuids() {
 
 #[test]
 fn no_teardrop_on_zone_connected_thermal_pad() {
-    let root = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml"));
+    let root = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml"));
     let path = root.join("kicad/qa/data/pcbnew/teardrop_qfn_thermal_pad_zone.kicad_pcb");
     let text = std::fs::read_to_string(&path).expect("the board exists");
     let mut board = crate::pcb::parse_board(&text).expect("the board parses");

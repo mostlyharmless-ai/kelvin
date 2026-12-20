@@ -10,7 +10,9 @@ use serde_json::{Value, json};
 use crate::netlist::{first_difference, normalize};
 use crate::plot::{Class, compare_file};
 
-const ORACLE: &str = "D:/kelvin/oracle/variants";
+fn variants_oracle() -> PathBuf {
+    crate::fs_util::oracle_dir("variants")
+}
 
 const SCHEMATICS: [&str; 5] = [
     "qa/data/eeschema/variants/variants.kicad_sch",
@@ -57,7 +59,7 @@ fn work_copy(relative: &str) -> Result<PathBuf, String> {
 fn copy_into(tree: &str, relative: &str) -> Result<PathBuf, String> {
     let source_dir = reference().join(relative).parent().expect("a corpus file has a directory").to_path_buf();
     let dir_name = Path::new(relative).parent().expect("a corpus file has a directory");
-    let work_dir = Path::new(ORACLE).join(tree).join(dir_name);
+    let work_dir = variants_oracle().join(tree).join(dir_name);
     if !work_dir.join(".copied").exists() {
         fs::create_dir_all(&work_dir).map_err(|e| e.to_string())?;
         for entry in fs::read_dir(&source_dir).map_err(|e| e.to_string())?.flatten() {
@@ -371,8 +373,8 @@ pub fn compare(args: &[&str]) -> ExitCode {
         println!("{relative}: {} cases", cases.len());
         for case in cases {
             let label = format!("{relative} {}", case.name);
-            let theirs = Path::new(ORACLE).join("kicad").join(&stem).join(&kind).join(&case.name);
-            let ours = Path::new(ORACLE).join("kelvin").join(&stem).join(&kind).join(&case.name);
+            let theirs = variants_oracle().join("kicad").join(&stem).join(&kind).join(&case.name);
+            let ours = variants_oracle().join("kelvin").join(&stem).join(&kind).join(&case.name);
             let code = match oracle(case, &input, &theirs) {
                 Ok(Some(code)) => code,
                 Ok(None) => {

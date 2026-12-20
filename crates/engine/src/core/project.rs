@@ -560,7 +560,7 @@ mod tests {
     #[test]
     fn an_empty_schematic_id_imports_into_a_project_like_a_left_out_one() {
         let dir = crate::test_ref::scratch("import-empty-id");
-        let source = Path::new(&std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/qa/data/pcbnew/plugins/easyedapro/ProProject_Yuzuki Chameleon_2023-09-02.epro");
+        let source = Path::new(&std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/qa/data/pcbnew/plugins/easyedapro/ProProject_Yuzuki Chameleon_2023-09-02.epro");
         let project = dir.join("p.kicad_pro");
         project_op("project.new", &json!({ "path": project })).unwrap();
         let mut args = json!({ "project": project, "format": "easyedapro", "input": source });

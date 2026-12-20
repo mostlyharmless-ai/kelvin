@@ -20,7 +20,7 @@ pub const EXPECTED_ERRORS: &[(&str, &str)] = &[
 ];
 
 fn corpus() -> Vec<PathBuf> {
-    let reference = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join(CORPUS_DIR);
+    let reference = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join(CORPUS_DIR);
     let fixtures = Path::new(env!("CARGO_MANIFEST_DIR")).join("fixtures/import/cadstar");
     let mut files: Vec<PathBuf> = [reference, fixtures]
         .iter()

@@ -801,7 +801,7 @@ mod tests {
 
     #[test]
     fn the_bom_of_a_fab_package_holds_the_unsaved_values_of_the_schematic() {
-        let demo = std::path::PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set (see .cargo/config.toml)")).join("kicad/demos/pic_programmer/pic_programmer.kicad_pro");
+        let demo = std::path::PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set (see .cargo/local.toml)")).join("kicad/demos/pic_programmer/pic_programmer.kicad_pro");
         let (_scratch, project) = copy_design(&demo).unwrap();
         let mut engine = Engine::open(&project).unwrap();
         let reply = value(go(&mut engine, "kelvin.apply({command: 'item.set', args: {id: 'sch:R1', property: 'Value', value: '999k'}}); return kelvin.fab({folder: 'out', drc: false, refill: false})", Mode::Apply));
@@ -818,7 +818,7 @@ mod tests {
 
     #[test]
     fn fab_parity_and_bom_read_the_same_unsaved_schematic() {
-        let demo = std::path::PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set (see .cargo/config.toml)")).join("kicad/demos/pic_programmer/pic_programmer.kicad_pro");
+        let demo = std::path::PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set (see .cargo/local.toml)")).join("kicad/demos/pic_programmer/pic_programmer.kicad_pro");
         let (_scratch, project) = copy_design(&demo).unwrap();
         let mut engine = Engine::open(&project).unwrap();
         let plain = "return kelvin.fab({folder: 'plain', refill: false})";

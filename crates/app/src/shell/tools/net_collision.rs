@@ -98,7 +98,7 @@ mod tests {
     use crate::shell::{State, View, open};
 
     fn sallen_key(name: &str) -> PathBuf {
-        let source = Path::new(&std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/demos/simulation/sallen_key");
+        let source = Path::new(&std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/demos/simulation/sallen_key");
         let dir = crate::test_ref::scratch(&format!("app-net-collision-{name}"));
         for entry in std::fs::read_dir(source).unwrap().flatten() {
             std::fs::copy(entry.path(), dir.join(entry.file_name())).unwrap();

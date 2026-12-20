@@ -318,7 +318,7 @@ fn source_files(root: &Path) -> Vec<PathBuf> {
 }
 
 pub fn scan_source() -> Scan {
-    let root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad");
+    let root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad");
     let mut scan = Scan::default();
     for path in source_files(&root) {
         let Ok(raw) = fs::read(&path) else { continue };

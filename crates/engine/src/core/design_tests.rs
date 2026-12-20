@@ -7,7 +7,7 @@ use super::{LiveConnectivity, board_connectivity};
 #[test]
 #[ignore = "release: spawns rayon workers and threads over a corpus board; deadlock-prone code"]
 fn a_ratsnest_rebuild_needs_no_global_rayon_worker_while_every_worker_waits_on_it() {
-    let path = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/demos/pic_programmer/pic_programmer.kicad_pcb");
+    let path = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/demos/pic_programmer/pic_programmer.kicad_pcb");
     let (sender, receiver) = std::sync::mpsc::channel();
     std::thread::spawn(move || {
         let mut board = Arc::new(crate::pcb::parse_board(&std::fs::read_to_string(path).unwrap()).unwrap());
@@ -45,7 +45,7 @@ fn a_ratsnest_rebuild_needs_no_global_rayon_worker_while_every_worker_waits_on_i
 
 #[test]
 fn a_reader_with_a_budget_does_not_join_a_rebuild_that_another_reader_waits_for() {
-    let path = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/demos/pic_programmer/pic_programmer.kicad_pcb");
+    let path = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/demos/pic_programmer/pic_programmer.kicad_pcb");
     let mut board = Arc::new(crate::pcb::parse_board(&std::fs::read_to_string(path).unwrap()).unwrap());
     let (data, _) = board_connectivity(&mut board);
     let mut live = LiveConnectivity::new(data);
@@ -78,7 +78,7 @@ fn a_reader_with_a_budget_does_not_join_a_rebuild_that_another_reader_waits_for(
 #[test]
 #[ignore = "release: worker panic must not poison connectivity reads; corpus board plus forced panic"]
 fn a_ratsnest_worker_panic_gives_the_connectivity_of_a_healthy_worker() {
-    let path = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/demos/pic_programmer/pic_programmer.kicad_pcb");
+    let path = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/demos/pic_programmer/pic_programmer.kicad_pcb");
     let mut parsed = crate::pcb::parse_board(&std::fs::read_to_string(path).unwrap()).unwrap();
     parsed.tracks = Default::default();
     let mut board = Arc::new(parsed);

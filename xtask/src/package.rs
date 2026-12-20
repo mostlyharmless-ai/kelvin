@@ -611,7 +611,7 @@ pub fn check(folder: &str, archives: Option<&str>) -> ExitCode {
         eprintln!("package-check: cannot create {}", scratch.display());
         return ExitCode::FAILURE;
     }
-    let demo = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad").join("demos").join("simulation").join("rectifier");
+    let demo = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad").join("demos").join("simulation").join("rectifier");
     if copy_tree(&demo, &scratch.join("rectifier")).is_err() {
         eprintln!("package-check: cannot copy {}", demo.display());
         return ExitCode::FAILURE;

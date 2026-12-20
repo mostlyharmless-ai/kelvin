@@ -255,7 +255,7 @@ fn a_multi_run_runs_each_step_and_combines_the_runs() {
     assert_eq!(steps[11], [("A".to_string(), 3.0), ("B".to_string(), 20.0)]);
     assert_eq!(calculate_multi_run_steps(&[tuner("A", 1.0, 2.0, 1)]), [[("A".to_string(), 1.0)], [("A".to_string(), 2.0)]]);
 
-    let source = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/qa/data/eeschema/spice_netlists/legacy_sallen_key");
+    let source = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/qa/data/eeschema/spice_netlists/legacy_sallen_key");
     let dir = crate::test_ref::scratch("multi-run");
     for entry in std::fs::read_dir(&source).unwrap().flatten() {
         std::fs::copy(entry.path(), dir.join(entry.file_name())).unwrap();
@@ -414,7 +414,7 @@ fn sim_run_with_a_multi_run_tuner_gives_one_sweep_for_each_step_with_its_label()
     if Ngspice::locate().is_err() {
         return;
     }
-    let source = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/qa/data/eeschema/spice_netlists/legacy_sallen_key");
+    let source = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/qa/data/eeschema/spice_netlists/legacy_sallen_key");
     let dir = crate::test_ref::scratch("sim-run-multi");
     for entry in std::fs::read_dir(&source).unwrap().flatten() {
         std::fs::copy(entry.path(), dir.join(entry.file_name())).unwrap();

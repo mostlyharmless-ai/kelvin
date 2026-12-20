@@ -370,7 +370,7 @@ fn copy_board(name: &str, boards: &Path) -> Result<(), String> {
     if done.exists() {
         return Ok(());
     }
-    let source = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/demos").join(name);
+    let source = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/demos").join(name);
     println!("bench: copying {} to {}", source.display(), target.display());
     let _ = fs::remove_dir_all(&target);
     crate::cli_jobs::copy_tree(&source, &target).map_err(|error| format!("cannot copy {}: {error}", source.display()))?;

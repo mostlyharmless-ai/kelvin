@@ -247,7 +247,7 @@ fn a_fetched_part_is_fetched_again_after_its_lifetime() {
 }
 
 fn settings_path() -> PathBuf {
-    PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/qa/data/eeschema/test_http_lib.kicad_httplib")
+    PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/qa/data/eeschema/test_http_lib.kicad_httplib")
 }
 
 fn plugin_on_fake_server(server: &Arc<FakeServer>, fast: bool) -> SchIoHttpLib {

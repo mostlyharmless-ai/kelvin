@@ -7,7 +7,7 @@ use crate::sch::screen::SchItem;
 use super::*;
 
 fn open(name: &str) -> (Engine, PathBuf) {
-    let source = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/qa/data/pcbnew/variant_test");
+    let source = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/qa/data/pcbnew/variant_test");
     let dir = crate::test_ref::scratch(&format!("variants-{name}"));
     for entry in std::fs::read_dir(&source).unwrap().flatten() {
         std::fs::copy(entry.path(), dir.join(entry.file_name())).unwrap();

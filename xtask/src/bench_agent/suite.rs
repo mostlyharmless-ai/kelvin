@@ -536,11 +536,7 @@ pub(crate) fn date_string() -> String {
 
 pub(crate) fn default_root() -> PathBuf {
     let home = std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE")).map(PathBuf::from).unwrap_or_default();
-    if cfg!(windows) {
-        PathBuf::from("C:/kelvin-build/bench-agent").join(date_string())
-    } else {
-        home.join("kelvin-build/bench-agent").join(date_string())
-    }
+    home.join("kelvin-build/bench-agent").join(date_string())
 }
 
 fn execute_inner(args: &[&str]) -> Result<ExitCode, String> {

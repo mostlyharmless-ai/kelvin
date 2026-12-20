@@ -11,7 +11,7 @@ use crate::corpus;
 const ORACLE_LIMIT: Duration = Duration::from_secs(900);
 
 pub fn compare(filter: Option<&str>) -> ExitCode {
-    let oracle_root = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/config.toml"));
+    let oracle_root = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/local.toml"));
     let ref_root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set")).join("kicad");
     let (mut equal, mut different, mut failed) = (0, Vec::new(), Vec::new());
     for path in corpus(&["lib"]) {

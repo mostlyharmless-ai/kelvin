@@ -136,7 +136,7 @@ mod related_files_tests {
 
     #[test]
     fn related_pads_files_prefer_the_matching_base_name() {
-        let dir = std::path::PathBuf::from(std::env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/config.toml"))
+        let dir = std::path::PathBuf::from(std::env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/local.toml"))
             .join(format!("related_pads_files_prefer_the_matching_base_name-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).expect("create the test folder");

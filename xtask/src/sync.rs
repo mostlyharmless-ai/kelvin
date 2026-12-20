@@ -143,8 +143,8 @@ fn repair(board: &Path) -> Result<(usize, Vec<String>), String> {
 
 pub fn compare(args: &[&str]) -> ExitCode {
     let filter = args.first().copied();
-    let ref_root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad");
-    let store = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/config.toml")).join("drc");
+    let ref_root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad");
+    let store = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/local.toml")).join("drc");
     let mut found = Vec::new();
     reports(&store, &mut found);
     found.sort();
@@ -259,8 +259,8 @@ fn edit_then_update(source: &Path, work: &Path) -> Result<(usize, Vec<String>), 
 
 pub fn edit_compare(args: &[&str]) -> ExitCode {
     let filter = args.first().copied();
-    let ref_root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad");
-    let store = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/config.toml")).join("drc");
+    let ref_root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad");
+    let store = PathBuf::from(env::var("KELVIN_ORACLE").expect("KELVIN_ORACLE is set in .cargo/local.toml")).join("drc");
     let mut found = Vec::new();
     reports(&store, &mut found);
     found.sort();

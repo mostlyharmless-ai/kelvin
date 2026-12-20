@@ -33,7 +33,7 @@ fn collect(dir: &Path, files: &mut Vec<PathBuf>) {
 }
 
 fn corpus() -> Vec<PathBuf> {
-    let reference = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml"));
+    let reference = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml"));
     let mut files = Vec::new();
     for dir in CORPUS_DIRS {
         collect(&reference.join(dir), &mut files);

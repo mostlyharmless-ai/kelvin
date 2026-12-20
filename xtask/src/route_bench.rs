@@ -693,7 +693,7 @@ pub fn run(args: &[&str]) -> ExitCode {
             return ExitCode::FAILURE;
         }
     };
-    let root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml"));
+    let root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml"));
     let scratch = env::temp_dir().join("route-bench");
     let boards: Vec<(&str, &str)> = boards_of(&options.set).into_iter().filter(|(_, board)| options.board.as_ref().is_none_or(|filter| board.contains(filter.as_str()))).collect();
     if boards.is_empty() {

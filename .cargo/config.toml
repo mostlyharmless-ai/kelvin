@@ -1,15 +1,6 @@
-[build]
-target-dir = "C:/kelvin-build/SET-CARGO_TARGET_DIR-lanes-rule-6/target"
-jobs = 8
+include = [{ path = "local.toml", optional = true }]
 
 [env]
-KELVIN_REF = "D:/kelvin/ref"
-KELVIN_ORACLE = "D:/kelvin/oracle"
-KICAD_CLI = "D:/KiCad/bin/kicad-cli.exe"
-KELVIN_KICAD_CONFIG = "C:/kelvin-build/kicad-config"
-KELVIN_NGSPICE = "D:/kelvin/tools/ngspice/bin/ngspice_con.exe"
-KELVIN_KIPY_VENV = "C:/kelvin-build/kipy-venv"
-KELVIN_BUILD_GUARD = "C:/kelvin-build/build-guard.py"
 KELVIN_OFFLINE = "1"
 LZMA_API_STATIC = "1"
 

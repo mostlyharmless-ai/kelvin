@@ -2,4 +2,4 @@
 /corpus/cache
 *.png.new
 __pycache__/
-/crates/app/D:/
+/.cargo/local.toml

@@ -11,7 +11,6 @@ use crate::oracle_run::{child_process_line, run_child};
 const RUN_LIMIT: Duration = Duration::from_secs(4 * 60 * 60);
 const SCRIPT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/fixtures/pcbnew/compare.py");
 const HELPERS: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/fixtures/pcbnew/helpers.py");
-const PLUGIN_FIXTURES: &str = "D:/kelvin/plugin-fixtures";
 const FONT_BOARD: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/fixtures/pcbnew/fonts.kicad_pcb");
 const PLUGIN_LIST: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/fixtures/pcbnew/plugins.txt");
 const BOARDS: &[&str] = &[
@@ -68,7 +67,7 @@ pub fn gate(arguments: &[&str]) -> ExitCode {
         }
         command.arg(&kelvin).arg(&oracle).args(&options.boards).envs(environment).env("TMP", &work).env("TEMP", &work);
         if options.calls == Some("plugin_calls.py") {
-            let folder = env::var_os("KELVIN_PLUGIN_FIXTURES").map_or_else(|| PathBuf::from(PLUGIN_FIXTURES), PathBuf::from);
+            let folder = env::var_os("KELVIN_PLUGIN_FIXTURES").map_or_else(|| crate::fs_util::data_dir("plugin-fixtures"), PathBuf::from);
             let list = fs::read_to_string(PLUGIN_LIST).map_err(|error| format!("{PLUGIN_LIST}: {error}"))?;
             for line in list.lines().filter(|line| !line.starts_with('#')) {
                 let mut fields = line.split_whitespace();

@@ -10,7 +10,7 @@ use super::waveform::{KibisWaveform, KibisWaveformKind};
 use super::{Kibis, KibisParameter};
 
 fn library_path(base_name: &str) -> String {
-    let reference = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml"));
+    let reference = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml"));
     reference.join("kicad/qa/data/eeschema").join(format!("{base_name}.ibs")).to_string_lossy().into_owned()
 }
 

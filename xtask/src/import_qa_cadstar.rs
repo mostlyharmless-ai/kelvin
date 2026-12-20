@@ -14,7 +14,7 @@ use kelvin_engine::pcb::track::BoardTrack;
 const SHOWN_DIFFERENCES: usize = 6;
 
 pub fn run() -> ExitCode {
-    let ref_root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad");
+    let ref_root = PathBuf::from(env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad");
     let failures = qa_checks(&ref_root);
     for failure in &failures {
         println!("FAIL {failure}");

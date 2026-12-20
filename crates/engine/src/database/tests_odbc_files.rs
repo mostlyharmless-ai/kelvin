@@ -133,7 +133,7 @@ const SQLSERVER_DSN: FileDriver = FileDriver {
 };
 
 fn dblib_directory() -> PathBuf {
-    PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml")).join("kicad/qa/data/dblib")
+    PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml")).join("kicad/qa/data/dblib")
 }
 
 fn forward(path: &Path) -> String {

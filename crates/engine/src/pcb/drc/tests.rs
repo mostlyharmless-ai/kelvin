@@ -16,7 +16,7 @@ use super::report::Violation;
 use super::run::run_tests;
 
 pub(super) fn qa_board(name: &str) -> DrcBoard {
-    let root = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/config.toml"));
+    let root = PathBuf::from(std::env::var("KELVIN_REF").expect("KELVIN_REF is set in .cargo/local.toml"));
     let path = root.join("kicad/qa/data/pcbnew").join(format!("{name}.kicad_pcb"));
     DrcBoard::load(&path).unwrap_or_else(|error| panic!("{name}: {error}"))
 }

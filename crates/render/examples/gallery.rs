@@ -64,7 +64,7 @@ fn shapes(scene: &mut Scene, origin: V2, unit: i32) {
 }
 
 fn main() {
-    let out = std::path::PathBuf::from(std::env::args().nth(1).unwrap_or_else(|| "D:/kelvin/snaps/canvas".into()));
+    let out = std::path::PathBuf::from(std::env::args().nth(1).unwrap_or_else(|| "snaps/canvas".into()));
     std::fs::create_dir_all(&out).expect("snapshot directory");
     let mut scene = Scene::new([0.07, 0.08, 0.10]);
     shapes(&mut scene, V2::new(0, 0), MM);
