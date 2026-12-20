@@ -569,17 +569,23 @@ def embedded_files():
     return request("board.commands.GetEmbeddedFiles", "common.types.EmbeddedFiles")
 
 
+def held_embedded_files():
+    if "embedded" not in state:
+        raise Unavailable("GetEmbeddedFiles is unavailable, so no files are held")
+    return state["embedded"]
+
+
 def check_get_embedded_files():
     state["embedded"] = embedded_files()
 
 
 def check_add_embedded_files():
-    request("board.commands.AddEmbeddedFiles", files=state.get("embedded", []))
+    request("board.commands.AddEmbeddedFiles", files=held_embedded_files())
     require(embedded_files() == state["embedded"], "adding the held files changed them")
 
 
 def check_set_embedded_files():
-    request("board.commands.SetEmbeddedFiles", files=state.get("embedded", []))
+    request("board.commands.SetEmbeddedFiles", files=held_embedded_files())
     require(embedded_files() == state["embedded"], "setting the held files changed them")
 
 
