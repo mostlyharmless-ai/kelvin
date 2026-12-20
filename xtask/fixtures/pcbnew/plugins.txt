@@ -1,5 +1,5 @@
 # The five plugins of `cargo xtask pcbnew-compare --plugins`: identifier, version, licence, download address, sha256 of the zip.
-# Each zip is extracted to <KELVIN_PLUGIN_FIXTURES>/x-<identifier>-<version> (default D:/kelvin/plugin-fixtures). The addresses are the ones of the
+# Each zip is extracted to <KELVIN_PLUGIN_FIXTURES>/x-<identifier>-<version> (default <KELVIN_DATA>/plugin-fixtures). The addresses are the ones of the
 # KiCad PCM repository listing (packages.json); the single fetch of rule 30 g is made by hand once, and no gate reaches the network.
 org.openscopeproject.InteractiveHtmlBom 2.12.0 MIT https://github.com/openscopeproject/InteractiveHtmlBom/releases/download/v2.12.0/InteractiveHtmlBom_v2.12.0_pcm.zip de64f5f78dcdb9ffe744599e310c79330d2d9dba8b74ccb968f9169790689cb5
 com.github.MitjaNemec.PlaceFootprints 5.0.0 GPL-2.0 https://github.com/MitjaNemec/PlaceFootprints/releases/download/5.0.0/PlaceFootprints-5.0.0-pcm.zip b2f9c9bd450ba6a46446cc140ec2586232e5ffea8110fb5adc22cf88ba396f5f

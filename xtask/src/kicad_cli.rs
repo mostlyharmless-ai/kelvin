@@ -85,8 +85,18 @@ pub fn private_environment() -> [(&'static str, PathBuf); 2] {
 }
 
 pub fn command() -> Command {
+    static TABLES: std::sync::Once = std::sync::Once::new();
+    let environment = private_environment();
+    TABLES.call_once(|| {
+        let config = &environment[0].1;
+        if !config.join("10.0").join("sym-lib-table").is_file()
+            && let Err(reason) = install_tables(config)
+        {
+            eprintln!("kicad-cli library tables in {}: {reason}", config.display());
+        }
+    });
     let mut command = Command::new(program());
-    command.envs(private_environment());
+    command.envs(environment);
     command
 }
 

@@ -23,7 +23,10 @@ from google.protobuf.empty_pb2 import Empty
 
 for info in pkgutil.walk_packages(kipy.proto.__path__, "kipy.proto."):
     if info.name.endswith("_pb2"):
-        importlib.import_module(info.name)
+        try:
+            importlib.import_module(info.name)
+        except TypeError as error:
+            print(f"skipped {info.name}: {error}", file=sys.stderr)
 
 
 BOARD = sys.argv[1]
@@ -187,7 +190,7 @@ def check_open_documents():
 
 
 def check_binary_path():
-    require(kicad.get_kicad_binary_path("pcbnew").lower().startswith("pcbnew"), "binary path")
+    require(os.path.basename(kicad.get_kicad_binary_path("pcbnew")).lower().startswith("pcbnew"), "binary path")
 
 
 def check_plugin_settings_path():
@@ -571,12 +574,12 @@ def check_get_embedded_files():
 
 
 def check_add_embedded_files():
-    request("board.commands.AddEmbeddedFiles", files=state["embedded"])
+    request("board.commands.AddEmbeddedFiles", files=state.get("embedded", []))
     require(embedded_files() == state["embedded"], "adding the held files changed them")
 
 
 def check_set_embedded_files():
-    request("board.commands.SetEmbeddedFiles", files=state["embedded"])
+    request("board.commands.SetEmbeddedFiles", files=state.get("embedded", []))
     require(embedded_files() == state["embedded"], "setting the held files changed them")
 
 

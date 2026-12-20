@@ -238,7 +238,7 @@ fn is_copied(file: &Path) -> bool {
     !unread && !file.file_name().is_some_and(|name| name.to_string_lossy().starts_with('~'))
 }
 
-fn copy_dir(from: &Path, to: &Path) {
+pub(crate) fn copy_dir(from: &Path, to: &Path) {
     fs::create_dir_all(to).expect("create work directory");
     for entry in fs::read_dir(from).expect("read project subdirectory").flatten() {
         let path = entry.path();
@@ -250,7 +250,7 @@ fn copy_dir(from: &Path, to: &Path) {
     }
 }
 
-fn referenced_subdirectories(project_dir: &Path) -> Vec<std::ffi::OsString> {
+pub(crate) fn referenced_subdirectories(project_dir: &Path) -> Vec<std::ffi::OsString> {
     let entries: Vec<fs::DirEntry> = fs::read_dir(project_dir).expect("read project directory").flatten().collect();
     let names: Vec<std::ffi::OsString> = entries.iter().filter(|e| e.path().is_dir()).map(fs::DirEntry::file_name).collect();
     if names.is_empty() {

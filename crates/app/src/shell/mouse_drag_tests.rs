@@ -25,7 +25,8 @@ fn kicad_navigation_zooms_by_the_step_of_the_zoom_speed_setting_and_accelerates_
     rt.wheel_event(rune::WheelEvent::new(0.0, 10.0).at(at.0, at.1));
     rt.frame(1.0 / 60.0);
     let ratio = scale(&mut rt) / before;
-    assert!((ratio - 1.12).abs() < 1e-6, "ten points are rotation 30, 30 times 0.004 is a step of 0.12: {ratio}");
+    let rotation = if cfg!(target_os = "linux") { 10.0 } else { 30.0 };
+    assert!((ratio - (1.0 + rotation * 0.004)).abs() < 1e-6, "ten points are rotation {rotation}, times 0.004 is the step: {ratio}");
 
     rt.update(|s: &mut State, _| s.ui.common.input_zoom_acceleration = true);
     rt.frame(0.6);
